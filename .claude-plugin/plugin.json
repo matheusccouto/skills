@@ -1,0 +1,13 @@
+{
+  "name": "matheusccouto-skills",
+  "version": "0.1.0",
+  "description": "Personal collection of agent skills for Claude Code, Cursor, Codex, Antigravity, and OpenCode.",
+  "repository": "https://github.com/matheusccouto/skills",
+  "license": "MIT",
+  "skills": [
+    "./skills/agents-md",
+    "./skills/grill-me",
+    "./skills/no-ai-slop",
+    "./skills/zen-of-python"
+  ]
+}

@@ -1,0 +1,3 @@
+interface:
+  display_name: "Zen of Python"
+  short_description: "PEP 20 guiding principles for Python design"

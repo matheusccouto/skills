@@ -1,0 +1,21 @@
+{
+  "name": "matheusccouto",
+  "owner": {
+    "name": "Matheus Couto",
+    "url": "https://github.com/matheusccouto"
+  },
+  "description": "Personal collection of agent skills as an installable Claude Code plugin.",
+  "plugins": [
+    {
+      "name": "matheusccouto-skills",
+      "source": "./",
+      "description": "Personal agent skills collection.",
+      "category": "engineering",
+      "keywords": [
+        "skills",
+        "agent-skills",
+        "engineering"
+      ]
+    }
+  ]
+}

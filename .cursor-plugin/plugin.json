@@ -1,0 +1,13 @@
+{
+  "name": "matheusccouto-skills",
+  "displayName": "Personal Skills",
+  "version": "0.1.0",
+  "description": "Personal collection of agent skills for Cursor and other Agent Skills editors.",
+  "author": {
+    "name": "Matheus Couto"
+  },
+  "repository": "https://github.com/matheusccouto/skills",
+  "license": "MIT",
+  "category": "developer-tools",
+  "skills": "./skills/"
+}

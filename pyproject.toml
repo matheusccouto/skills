@@ -1,0 +1,33 @@
+[project]
+name = "skills"
+version = "0.1.0"
+description = "Personal collection of Agent Skills"
+readme = "README.md"
+license = { file = "LICENSE" }
+authors = [
+    { name = "Matheus Couto", email = "matheusccouto@gmail.com" },
+]
+requires-python = ">=3.14"
+dependencies = []
+
+[tool.ruff.lint]
+select = ["ALL"]
+ignore = [
+    "D203",  # Incompatible with D211
+    "D213",  # Incompatible with D212
+    "COM812",  # Incompatible with ruff format
+    "ISC001",  # Incompatible with ruff format
+    "CPY001",  # Missing copyright notice
+    "TC001",  # Python 3.14 defers annotations natively (PEP 649)
+    "TC002",  # Python 3.14 defers annotations natively (PEP 649)
+    "TC003",  # Python 3.14 defers annotations natively (PEP 649)
+]
+
+[tool.ruff.lint.per-file-ignores]
+"**/scripts/*.py" = [
+    "INP001",  # Standalone uv-runnable skill scripts
+    "T201",    # CLI scripts print to stdout
+]
+
+[tool.ty.project-manager]
+script = "uv"
