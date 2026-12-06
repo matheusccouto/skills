@@ -6,6 +6,7 @@
   "license": "MIT",
   "skills": [
     "./skills/agents-md",
+    "./skills/github-settings",
     "./skills/grill-me",
     "./skills/no-ai-slop",
     "./skills/zen-of-python"

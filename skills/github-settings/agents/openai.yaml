@@ -1,0 +1,3 @@
+interface:
+  display_name: "GitHub Settings"
+  short_description: "Configure GitHub repo security, rulesets, and merge settings"
