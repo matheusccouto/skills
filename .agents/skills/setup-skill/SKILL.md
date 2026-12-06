@@ -1,6 +1,8 @@
 ---
 name: setup-skill
 description: Set up a skill in skills/. Use when creating a new skill or importing from GitHub.
+metadata:
+  internal: true
 ---
 
 ## New skill
