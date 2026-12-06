@@ -9,6 +9,7 @@
     "./skills/github-settings",
     "./skills/grill-me",
     "./skills/no-ai-slop",
+    "./skills/show-me",
     "./skills/zen-of-python"
   ]
 }

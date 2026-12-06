@@ -1,0 +1,6 @@
+interface:
+  display_name: "Show Me"
+  short_description: "Explain topics visually with diagrams, sketches, and HTML"
+
+policy:
+  allow_implicit_invocation: false
