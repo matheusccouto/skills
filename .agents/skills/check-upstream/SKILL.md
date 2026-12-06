@@ -1,6 +1,8 @@
 ---
 name: check-upstream
 description: Check imported skills for upstream GitHub updates. Use when checking upstream or syncing skills.
+metadata:
+  internal: true
 ---
 
 1. Run `uv run .agents/skills/check-upstream/scripts/check_upstream.py`.
