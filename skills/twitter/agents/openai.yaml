@@ -1,0 +1,3 @@
+interface:
+  display_name: "Twitter"
+  short_description: "Read X posts and threads via Teapawt through Exa"
