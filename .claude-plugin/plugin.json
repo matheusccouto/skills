@@ -10,6 +10,7 @@
     "./skills/grill-me",
     "./skills/no-ai-slop",
     "./skills/show-me",
+    "./skills/twitter",
     "./skills/zen-of-python"
   ]
 }
