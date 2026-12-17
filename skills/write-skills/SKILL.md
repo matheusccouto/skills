@@ -1,41 +1,42 @@
 ---
 name: write-skills
-description: Use when deciding whether a skill should exist, designing or creating an Agent Skill, or auditing, editing, merging, and retiring skills. Not for general prose, AGENTS.md, CLAUDE.md, or syncing upstream skill packages.
+description: Use when deciding whether a skill should exist, creating, auditing, editing, merging, or retiring skills. Not for general prose, AGENTS.md, CLAUDE.md, or syncing upstream skill packages.
 ---
 
 # Write skills
 
 ## Decide
 
-- Skip creating a skill when the base model already solves the task, the task is a one-off, or a linter, hook, or script can enforce the rule deterministically.
+- Skip creating a skill when the base model already solves the task, the task is a one-off, or a linter, hook, or script can enforce the rule.
 - Put repo-wide invariants and short file indexes in `AGENTS.md`.
   Put on-demand workflows, domain gotchas, output templates, and tool wrappers in skills.
 - Update or merge an existing skill when one already covers the same job, because overlapping skills degrade compliance.
-- Ground every skill in observed failures, execution traces, user corrections, or real artifacts; never invent one from model priors.
+- Ground every skill in observed failures, user corrections, or real artifacts; never invent one from model priors.
 
 ## Design
 
-Invoke `write-for-agents` for prose craft, context pointers, and progressive disclosure.
+Invoke `write-for-agents` for prose, context pointers, and progressive disclosure.
 
 - Pick a self-descriptive hyphen-case `name` matching the directory, because some clients hide descriptions in the initial catalog.
 - Write a single-line `description` with triggering conditions, symptoms, and negative boundaries only.
   Omit workflow summaries from `description`, because agents treat them as shortcuts and skip `SKILL.md`.
-- Restrict YAML frontmatter to `agentskills.io` keys, namely `name`, `description`, `license`, `compatibility`, `metadata`, and `allowed-tools`.
+- Restrict YAML frontmatter to standard keys: `name`, `description`, `license`, `compatibility`, `metadata`, and `allowed-tools`.
 - Omit `README.md`, `CHANGELOG.md`, and unused directories from the skill folder.
 - Keep `## Gotchas` inside `SKILL.md`, because agents will not open `references/` for a trap they do not expect.
-- Keep `references/` one level deep from `SKILL.md`, and state in `SKILL.md` when to read each file.
+- Keep `references/` one level deep from `SKILL.md`.
 - Add `scripts/` only for deterministic work.
-  Make scripts self-contained, non-interactive, concise on stdout, and clear in `--help` and stderr, declaring dependencies inline via PEP 723 with `uv run` or pinned `uvx`.
+  Write standalone Python scripts with PEP 723 `# /// script` headers for `uv run`, or call published CLIs with pinned `uvx`.
+  Make scripts non-interactive with concise stdout.
 
 ## Verify
 
-1. Confirm the base model fails or misses requirements on a realistic task without the skill.
-2. Run a fresh subagent with no conversation history to audit `SKILL.md` word by word for undefined terms, ambiguities, and no-ops, and to test trigger prompts against near-miss non-triggers.
-3. Delete any sentence or file whose removal changes no behavior, and polish prose-heavy skills with `unslop` or `riff` when available.
-4. Reserve formal multi-trial baseline evals for high-stakes or heavily reused skills.
+1. Confirm the base model fails a realistic task without the skill.
+2. Run a fresh subagent with no conversation history to audit `SKILL.md` for undefined terms, ambiguities, and no-ops.
+   Have it test trigger prompts against near-miss non-triggers.
+3. Run `unslop` or `riff` on prose-heavy skills when available.
 
 ## Maintain
 
-- Append observed failures to `## Gotchas` and keep general prose short.
+- Append observed failures to `## Gotchas`.
 - Move repeated mechanical rules into linters, hooks, or scripts, and delete the replaced prose.
-- Retire skills built for model limitations once newer models pass without them, and prune stale instructions when tools or APIs change.
+- Retire skills built for model limitations once newer models pass without them.
