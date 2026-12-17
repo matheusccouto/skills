@@ -15,7 +15,7 @@ description: Use when deciding whether a skill should exist, designing or creati
 
 ## Design
 
-Invoke `write-for-agents` when installed for prose craft, context pointers, and progressive disclosure.
+Invoke `write-for-agents` for prose craft, context pointers, and progressive disclosure.
 
 - Pick a self-descriptive hyphen-case `name` matching the directory, because some clients hide descriptions in the initial catalog.
 - Write a single-line `description` with triggering conditions, symptoms, and negative boundaries only.
