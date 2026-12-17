@@ -1,9 +1,9 @@
 ---
-name: writing-for-humans
+name: write-for-humans
 description: Draft or edit prose a reader must act on or rely on for facts.
 ---
 
-# Writing for humans
+# Write for humans
 
 ## Workflow
 

@@ -1,0 +1,3 @@
+interface:
+  display_name: "Write Skills"
+  short_description: "Design, create, verify, and maintain Agent Skills"

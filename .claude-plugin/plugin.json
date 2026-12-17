@@ -13,8 +13,9 @@
     "./skills/show-me",
     "./skills/twitter",
     "./skills/unslop",
-    "./skills/writing-for-agents",
-    "./skills/writing-for-humans",
+    "./skills/write-for-agents",
+    "./skills/write-for-humans",
+    "./skills/write-skills",
     "./skills/zen-of-python"
   ]
 }
