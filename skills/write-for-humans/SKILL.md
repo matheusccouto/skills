@@ -10,15 +10,12 @@ description: Draft or edit prose a reader must act on or rely on for facts.
 1. Before drafting, state the brief outside the deliverable: reader, reader's prior knowledge, what to withhold, expected decision or action, genre conventions, facts that must appear, and length limit.
    For missing context fields, state explicit assumptions and proceed; never invent missing facts.
    The brief overrides any principle.
-
 2. Draft or edit following the principles below.
-
 3. Revise by checking the draft against the brief, the principles below, and the checks in this step; edit only what fails.
    Verify every claim, number, unit, actor, scope, and qualifier against any provided source material and the brief.
    State unknowns explicitly rather than guessing, and keep conditions in the same sentence as the claim they limit.
    Cut internal motives and deliberations, supply only the missing context the reader needs to understand or act, and rewrite any phrasing that invites a false inference.
    Write or update any title or subject line last, from the revised text.
-
 4. When `riff` is available, follow the `riff` skill to lint the draft.
 
 ## Principles

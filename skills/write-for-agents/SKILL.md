@@ -1,13 +1,11 @@
 ---
 name: write-for-agents
-description: Write or edit documents an agent consumes, including skills, AGENTS.md, CLAUDE.md, and pointer-linked docs.
+description: Write or edit documents an agent consumes, including instruction files, skills, and pointer-linked docs.
 metadata:
   upstream: https://github.com/mattpocock/skills/tree/61703f8f71d668e40369940cc95e0d758d02e67b/skills/productivity/writing-for-agents
 ---
 
 # Write for agents
-
-When the document is a skill, read [`SKILL-MECHANICS.md`](SKILL-MECHANICS.md) for frontmatter, invocation choice, and router skills.
 
 ## Context pointers
 
