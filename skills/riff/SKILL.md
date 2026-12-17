@@ -5,7 +5,7 @@ description: Use when linting a text with riff, the prose linter whose WRT rules
 
 # Riff
 
-Lint with the `riff` command. A deployment may wrap it, to pin a reviewed version and inject credentials at run time; the wrapper takes the same arguments and is the entry point where one exists. Add `--select WRT` to run only the writing-principle rules (WRT001-005, which encode the writing skill's principles); without it, the full rule catalog runs too. Exit code 1 means findings. Each finding carries a probability: near 0.5 is a weak signal, near 1 a strong one.
+Lint with the `riff` command. A deployment may shadow that name with a wrapper that pins a reviewed version and injects credentials at run time; where one exists, it is the entry point and takes the same arguments, so the caller just runs `riff`. Add `--select WRT` to run only the writing-principle rules (WRT001-005, which encode the writing skill's principles); without it, the full rule catalog runs too. Exit code 1 means findings. Each finding carries a probability: near 0.5 is a weak signal, near 1 a strong one.
 
 With the full catalog, one bad block draws several overlapping findings. That overlap is presentation noise, not detection error: each rule occasionally fires when its neighbours do not, so keep every rule on and read past the echo.
 
