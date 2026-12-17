@@ -42,6 +42,7 @@ npx skills add matheusccouto/skills --skill grill-me
 | [`riff`](./skills/riff/SKILL.md) | Lint prose with riff for clarity and AI writing tells. | Original |
 | [`show-me`](./skills/show-me/SKILL.md) | Help the user understand the current topic visually with concise diagrams, code-shape sketches, and focused HTML artifacts. | [humanlayer/skills](https://github.com/humanlayer/skills/tree/bba9d13ab34f0a87f1cc33df4dd196372393ddfc/plugins/show-me/skills/show-me) |
 | [`twitter`](./skills/twitter/SKILL.md) | Read X (Twitter) posts, threads and profiles via Teapawt fetched through Exa, no login or browser. | Original |
+| [`unslop`](./skills/unslop/SKILL.md) | Cut AI tells from any writing. | [cursor/plugins](https://github.com/cursor/plugins/tree/21fd23b108e61ccfbc99f48a07a3168dbec8e052/pstack/skills/unslop) |
 | [`writing-for-humans`](./skills/writing-for-humans/SKILL.md) | Draft or edit prose a reader must act on or rely on for facts. | Original |
 | [`zen-of-python`](./skills/zen-of-python/SKILL.md) | The Zen of Python (PEP 20) principles. Use when writing, reviewing, or refactoring code. | Original |
 <!-- SKILLS:END -->
