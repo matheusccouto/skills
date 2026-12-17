@@ -1,7 +1,5 @@
 # Skill mechanics
 
-Skill-specific rules for frontmatter, invocation choice, and router skills.
-
 ## Invocation
 
 Choose between two modes that trade context load against cognitive load:
