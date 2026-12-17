@@ -39,10 +39,10 @@ npx skills add matheusccouto/skills --skill grill-me
 | [`github-settings`](./skills/github-settings/SKILL.md) | Configure GitHub repository settings, branch rulesets, security, and Dependabot. Use when setting up or hardening a GitHub repo. | Original |
 | [`grill-me`](./skills/grill-me/SKILL.md) | Grill the user relentlessly about a plan, decision, or idea. Use when the user wants to stress-test their thinking, or uses any 'grill' trigger phrases. | [mattpocock/skills](https://github.com/mattpocock/skills/tree/72188b29f453b07d5759c56e303e1542cb1cea92/skills/productivity/grilling) |
 | [`no-ai-slop`](./skills/no-ai-slop/SKILL.md) | The No AI Slop Manifesto. Use when writing, reviewing, or refactoring code, docs, plans, or messages with AI. | Original |
-| [`riff`](./skills/riff/SKILL.md) | Use when running the riff prose linter, checking a draft against the writing skill's WRT rules, or triaging riff findings. | Original |
+| [`riff`](./skills/riff/SKILL.md) | Lint prose with riff for clarity and AI writing tells. | Original |
 | [`show-me`](./skills/show-me/SKILL.md) | Help the user understand the current topic visually with concise diagrams, code-shape sketches, and focused HTML artifacts. | [humanlayer/skills](https://github.com/humanlayer/skills/tree/bba9d13ab34f0a87f1cc33df4dd196372393ddfc/plugins/show-me/skills/show-me) |
 | [`twitter`](./skills/twitter/SKILL.md) | Read X (Twitter) posts, threads and profiles via Teapawt fetched through Exa, no login or browser. | Original |
-| [`writing`](./skills/writing/SKILL.md) | Use when drafting or editing prose a reader must act on, decide from, or rely on for facts. | Original |
+| [`writing-for-humans`](./skills/writing-for-humans/SKILL.md) | Draft or edit human-facing prose a reader must act on, decide from, or rely on for facts. | Original |
 | [`zen-of-python`](./skills/zen-of-python/SKILL.md) | The Zen of Python (PEP 20) principles. Use when writing, reviewing, or refactoring code. | Original |
 <!-- SKILLS:END -->
 
