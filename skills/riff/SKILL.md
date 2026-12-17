@@ -5,7 +5,7 @@ description: Use when running the riff prose linter, checking a draft against th
 
 # Riff
 
-Run `riff <file>` to lint with the default rules plus any `riff.toml` selections (`extend-select`, `[[custom_rules]]`). Add `--select WRT` to run only the five writing-principle rules (`WRT001`-`WRT005`), or `--no-jev` to run static rules offline. Run `riff --compare <before> <after>` to check that an edit kept every number, name, qualifier, and negation. Exit codes: `0` clean, `1` findings, `2` error or failed model request (treat as an incomplete run, never clean). Decision-model findings (`JEV`, `WRT`) carry a probability `p`: near `0.5` is a weak signal, near `1.0` a strong one; static findings (`CLR`, `RIF`) have no probability.
+Run `riff <file>` to lint with the default rules plus any `riff.toml` selections (`extend-select`, `[[custom_rules]]`). Add `--select WRT` to run only the five writing-principle rules (`WRT001`-`WRT005`), or `--no-jev` to run static rules offline. Run `riff --compare <before> <after>` for a lexical token diff of numbers, names, qualifiers, and negations. Treat findings as alarms to verify against the source; a clean run still misses wrong units, swapped claims, and invented facts. Exit codes: `0` clean, `1` findings, `2` error or failed model request (treat as an incomplete run, never clean). Decision-model findings (`JEV`, `WRT`) carry a probability `p`: near `0.5` is a weak signal, near `1.0` a strong one; static findings (`CLR`, `RIF`) have no probability.
 
 With the default rules enabled, one bad block often draws several overlapping findings. Keep every rule on; each catches cases its neighbours miss. Fix the underlying passage once, and re-run.
 

@@ -7,6 +7,8 @@ description: Use when drafting or editing prose a reader must act on, decide fro
 
 Before drafting, state the brief in one line: reader, expected decision or action, genre, facts that must survive (who, what, when, where, why, how, how much), and size ceiling. Fill any missing field with an explicit assumption and proceed. The brief arbitrates conflicts between principles; there is no fixed ranking. Order follows the text's job, not a template: open with the decision when you ask for one, and narrate a sequence of events in the order they happened.
 
+Before drafting, write a fact ledger in a working file or scratchpad outside the final text, one claim per line, containing only the facts, terms, and unknowns that bear on the brief's decision or action. Keep each unit, date, actor, scope, condition, negation, and unknown bound to the exact claim it modifies. The draft may add only the judgment, reasoning, and explicit assumptions the brief asks for, never a new factual claim.
+
 ## Principles
 
 **Lead with the answer.**
@@ -38,10 +40,9 @@ Check: the final sentence adds a new fact; no sentence announces, summarizes, or
 
 Revise in one pass to catch what drafting dropped or distorted; leave everything else untouched so you do not alter facts while polishing.
 
-1. List the claims, numbers, and qualifiers the text commits to, from the brief and source material.
-2. Check the draft against one or two principles at a time.
-3. Edit only what a check flags.
-4. Diff the edited text against the list to verify every claim, number, and qualifier survives with the same force.
+1. Check the draft against one or two principles at a time.
+2. Edit only what a check flags.
+3. Diff the edited text against the ledger in both directions: every ledger claim survives with the same unit, scope, actor, and force, and every factual claim in the text traces to the ledger. An unknown stays unknown, and a condition stays on the claim it limits.
 
 ## Verification
 
@@ -49,4 +50,4 @@ Each check above is a fallible signal that points where to look; treat a passed 
 
 When comparing two drafts, never score either in isolation: judge them side by side in both orders, scoring completeness and fact preservation separately from style.
 
-After revising, run `riff` (see the `riff` skill) for a check outside your own reading. Fix what a finding points at, or waive it when the brief requires what the rule forbids.
+After revising, run `riff` (see the `riff` skill) for a check outside your own reading; fix what a finding points at, or waive it when the brief requires what the rule forbids. When both are files, also run `riff --compare <ledger-or-source> <draft>` as a lexical alarm: verify each flagged token and what it modifies in the ledger before editing, and waive rephrasing.
