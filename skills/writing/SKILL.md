@@ -48,4 +48,6 @@ Work in this order. First, list the claims, numbers, and qualifiers the text com
 
 Nothing in this skill proves a text is good. Writing has no compiler and no test suite: each check above is a partial, fallible signal, useful because it points at a place to look, not because passing it settles the question. Treat a passed check as "nothing found", never as "nothing wrong".
 
+One check runs outside your own reading: after revising, run the riff linter, whose WRT rules pose the principles above as questions to a decision model and return a probability per finding. That backpressure is the point: a reader who was not in the room when you drafted. A finding has the standing of any check here: fix what it points at, or waive it when the brief itself requires what the rule forbids. A rule waived on text after text is not being waived; its question or its scope is wrong, and that is a defect in the rule, not in the texts.
+
 That limit shapes how variants get compared. Never score a text in isolation: an absolute score rewards prose that is short, confident, and wrong. Judge two variants side by side, in pairs, with the presentation order swapped, and score completeness and fact preservation separately from style, because those are the losses a fluent text hides best.
