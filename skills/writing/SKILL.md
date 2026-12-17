@@ -10,7 +10,7 @@ Before drafting, state the brief in one line: reader, expected decision or actio
 ## Principles
 
 **Lead with the answer.**
-Do: put the decision, result, or answer in the title or first sentence; write the title last, as a contract the text then keeps.
+Do: put the decision, result, or answer in the first sentence, and in the title when the text has one; write the title last so the text keeps its promise.
 Why: readers scan and decide whether to continue from the opening.
 Check: the first sentence, read alone, tells the reader what happened or what to do; where the text has a title, the title states the same claim.
 
@@ -27,7 +27,7 @@ Check: every concept keeps the same name throughout, and no formal synonym repla
 **Spend words on new facts only.**
 Do: keep a sentence or paragraph only if deleting it loses a fact, a condition, or a decision; when cutting, keep every number, qualifier, and condition that limits a claim.
 Why: extra words spend the reader's time, and dropping a qualifier changes the claim.
-Check: deleting any sentence or paragraph loses a fact, and every original commitment survives intact.
+Check: deleting any sentence or paragraph loses a fact, condition, or decision, and every original commitment survives intact.
 
 **Stop at the last new fact.**
 Do: end when the facts end; write nothing about the text itself.
