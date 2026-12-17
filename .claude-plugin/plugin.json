@@ -13,6 +13,7 @@
     "./skills/show-me",
     "./skills/twitter",
     "./skills/unslop",
+    "./skills/writing-for-agents",
     "./skills/writing-for-humans",
     "./skills/zen-of-python"
   ]
