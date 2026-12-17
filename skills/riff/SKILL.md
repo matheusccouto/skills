@@ -9,7 +9,11 @@ description: Lint prose with riff for clarity and AI writing tells.
 uvx --from riff-lint riff "<file-or-url>"
 ```
 
-Save pasted text to a temporary `.txt` file because `riff` cannot read stdin. Pass `--no-jev` for offline static checks, or `--type <type>` on short excerpts so genre-gated rules still fire. Pass `--model <provider:model>` to override `riff.toml` or the `jev-latest` default. Pass `--compare <source> <rewrite>` for a lexical claim diff, with `--waive TOKEN` for rephrasing. Run `--list-rules`, `--explain CODE`, or `--help` for the full catalog and flags.
+Save pasted text to a temporary `.txt` file because `riff` cannot read stdin.
+Pass `--no-jev` for offline static checks, or `--type <type>` on short excerpts so genre-gated rules still fire.
+Pass `--model <provider:model>` to override `riff.toml` or the `jev-latest` default.
+Pass `--compare <source> <rewrite>` for a lexical claim diff, with `--waive TOKEN` for rephrasing.
+Run `--list-rules`, `--explain CODE`, or `--help` for the full catalog and flags.
 
 ## Interpreting findings
 
@@ -20,4 +24,6 @@ Save pasted text to a temporary `.txt` file because `riff` cannot read stdin. Pa
 
 ## Triaging
 
-One bad passage often draws overlapping findings. Keep all rules on, fix the passage once, and re-run. Fix what a finding points at, or waive it when the brief requires what the rule forbids. If you waive the same rule across many texts, adjust or ignore it in `riff.toml` instead of working around it.
+One bad passage often draws overlapping findings. Keep all rules on, fix the passage once, and re-run.
+Fix what a finding points at, or waive it when the brief requires what the rule forbids.
+If you waive the same rule across many texts, adjust or ignore it in `riff.toml` instead of working around it.

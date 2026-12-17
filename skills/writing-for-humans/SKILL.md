@@ -7,9 +7,17 @@ description: Draft or edit human-facing prose a reader must act on, decide from,
 
 ## Workflow
 
-1. State the brief in one line, covering the reader, what they already know, what stays private, the expected decision or action, the genre and its conventions, the facts that must survive, and the size ceiling. Include who, what, when, where, why, how, and how much where relevant. Fill any missing field with an explicit assumption and proceed. The brief arbitrates conflicts between principles. Order follows the text's job: open with the decision when asking for one, or narrate events in the order they happened.
+1. State the brief in one line, covering the reader, what they already know, what stays private, the expected decision or action, the genre and its conventions, the facts that must survive, and the size ceiling.
+   Include who, what, when, where, why, how, and how much where relevant. Fill any missing field with an explicit assumption and proceed.
+   The brief arbitrates conflicts between principles.
+   Order follows the text's job: open with the decision when asking for one, or narrate events in the order they happened.
 2. Draft against the principles below. Write the title last when the text has one, so the text keeps its promise.
-3. Revise in one pass. Check one or two principles at a time and edit only what flags. Verify every claim, number, unit, actor, scope, qualifier, and unknown directly against the source material and brief. An unknown stays unknown, and a condition stays on the claim it limits. Read from the reader's perspective with only their context. Keep private motives and deliberations private, supply missing context, and fix anything that invites an unintended inference. Each check is a fallible signal; "nothing found" does not mean "nothing wrong".
+3. Revise in one pass. Check one or two principles at a time and edit only what flags.
+   Verify every claim, number, unit, actor, scope, qualifier, and unknown directly against the source material and brief.
+   An unknown stays unknown, and a condition stays on the claim it limits.
+   Read from the reader's perspective with only their context.
+   Keep private motives and deliberations private, supply missing context, and fix anything that invites an unintended inference.
+   Each check is a fallible signal; "nothing found" does not mean "nothing wrong".
 4. If `riff` is available, run it via the `riff` skill as an external check.
 
 ## Principles
