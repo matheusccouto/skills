@@ -18,15 +18,12 @@ description: Use when deciding whether a skill should exist, designing or creati
 Invoke `write-for-agents` when installed for prose craft, context pointers, and progressive disclosure.
 
 - Pick a self-descriptive hyphen-case `name` matching the directory, because some clients hide descriptions in the initial catalog.
-- Default to manual-only, using `disable-model-invocation: true` and a one-line human summary, unless the agent or another skill must invoke the skill autonomously.
-- For model-invoked skills, write a single-line `description` with triggering conditions, symptoms, and negative boundaries only.
+- Write a single-line `description` with triggering conditions, symptoms, and negative boundaries only.
   Omit workflow summaries from `description`, because agents treat them as shortcuts and skip `SKILL.md`.
-- Restrict YAML frontmatter to `agentskills.io` keys, namely `name`, `description`, `license`, `compatibility`, `metadata`, and `allowed-tools`, plus `disable-model-invocation` when manual-only.
+- Restrict YAML frontmatter to `agentskills.io` keys, namely `name`, `description`, `license`, `compatibility`, `metadata`, and `allowed-tools`.
 - Omit `README.md`, `CHANGELOG.md`, and unused directories from the skill folder.
 - Keep `## Gotchas` inside `SKILL.md`, because agents will not open `references/` for a trap they do not expect.
 - Keep `references/` one level deep from `SKILL.md`, and state in `SKILL.md` when to read each file.
-  Place reference shared by manual-only skills in a plain external file outside the skill system.
-- Add a manual-only router skill when manual-only skills outgrow human memory.
 - Add `scripts/` only for deterministic work.
   Make scripts self-contained, non-interactive, concise on stdout, and clear in `--help` and stderr, declaring dependencies inline via PEP 723 with `uv run` or pinned `uvx`.
 
