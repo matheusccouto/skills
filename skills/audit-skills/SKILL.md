@@ -1,9 +1,9 @@
 ---
-name: audit-skill-collection
+name: audit-skills
 description: Audit a whole collection of skills and propose which to keep, narrow, merge, or cut. Use when the question spans the set and asks whether its skills still earn their place, where they overlap or compete for the same requests, and whether their facts have gone stale.
 ---
 
-# Audit a skill collection
+# Audit skills
 
 The unit is the collection, not the skill. Overlap, competing triggers, and rot stay invisible one skill at a time.
 

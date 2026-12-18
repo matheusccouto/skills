@@ -6,7 +6,7 @@
   "license": "MIT",
   "skills": [
     "./skills/agents-md",
-    "./skills/audit-skill-collection",
+    "./skills/audit-skills",
     "./skills/github-settings",
     "./skills/grill-me",
     "./skills/no-ai-slop",
