@@ -16,10 +16,10 @@ Keep the scope on the checked behavior unless the user asks for more.
    Select the covering test command and run the baseline.
    Re-run the baseline when tests have any history of flaking.
    Stop and report if the baseline fails or varies between runs.
-   Finish when every claim is listed and the baseline passes cleanly.
+   Finish when every claim is listed and the baseline passes consistently.
 
 2. Build an isolated copy of the working tree, including uncommitted and untracked changes.
-   Copy the tree directly or apply the working diff onto a worktree of `HEAD`.
+   Copy the tree directly, or apply the working diff and copy untracked files onto a worktree of `HEAD`.
    Exclude secrets, version-control history, and caches.
    Ask the user before running tests that cause external or stateful side effects.
    Record the implementation diff or file hashes, and confirm the baseline passes in the copy.
@@ -28,7 +28,7 @@ Keep the scope on the checked behavior unless the user asks for more.
 3. Choose the execution mode:
    - If the project has a mutation tool, run it scoped to the same behavior and go to step 4.
    - If a fresh subagent is unavailable, state that first.
-     Run an author check only with user consent, and label it author-run.
+     Run the mutants yourself only with user consent, and label the results `self-run`.
      Otherwise report the check as skipped and stop.
    - Otherwise dispatch a fresh subagent with no conversation history.
      Pass only the intended behavior, the behavior claims, the files or diff (or covered code when auditing existing code), the tests, the test command, the isolated copy path, and the subagent instructions below.
@@ -38,13 +38,15 @@ Keep the scope on the checked behavior unless the user asks for more.
    If the user asked for a check only, report all survivors and stop.
    If a new test fails on unmutated code, surface the bug or ambiguous specification.
    Discard an equivalent mutant only when the subagent explains why no observable behavior changes.
-   Finish when every survivor is killed by a new test, surfaced as a bug or ambiguity, or discarded with equivalence reasoning.
+   Finish when every survivor has a new asserting test in the original, is surfaced as a bug or ambiguity, or is discarded with equivalence reasoning.
 
 5. Re-run the same mutants in a fresh copy containing the strengthened tests.
    Repeat steps 4 and 5 until every non-equivalent mutant fails a test.
    Report any mutant you could not kill and its reason.
-   Confirm the test command passes in the original and implementation hashes match step 2, allowing only intended test edits or user-requested bug fixes.
+   Confirm the test command passes in the original and implementation hashes match step 2.
+   Only intended test edits and user-requested bug fixes may differ.
    Report every mutant, its outcome, the wrong behavior each survivor allowed, the added tests, and every discarded equivalent mutant.
+   Finish when the original passes the test command, implementation hashes match step 2, and every mutant and outcome is reported.
 
 ## Subagent instructions
 
@@ -57,7 +59,9 @@ Include these instructions in the subagent assignment.
 - Count a mutant as killed only when a test assertion fails.
 - Replace mutants that break compilation or test collection, and report timeouts as timeouts.
 - Restore the copy and verify the restoration before applying the next mutant.
-- Keep commits, pushes, and edits to the original off-limits.
-- Return every mutant's exact change and status (`killed`, `surviving`, or `equivalent`).
+- Make all edits inside the isolated copy.
+  Do not commit, push, or edit the original.
+- Return every mutant's exact change and status (`killed`, `surviving`, `equivalent`, or `timeout`).
   For each survivor, state the wrong behavior that passes.
   For each equivalent mutant, state why no observable behavior changes.
+  For each timeout, report the command and timeout duration.
