@@ -3,7 +3,7 @@ name: unslop
 description: Cut AI tells from any writing.
 disable-model-invocation: true
 metadata:
-  upstream: https://github.com/cursor/plugins/tree/21fd23b108e61ccfbc99f48a07a3168dbec8e052/pstack/skills/unslop
+  upstream: https://github.com/cursor/plugins/tree/2f87c854fe3e2fcda44ca86b46ede35aad3c46b7/pstack/skills/unslop
 ---
 
 # Unslop

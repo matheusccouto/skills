@@ -8,7 +8,9 @@ description: Draft or edit prose a human reader must act on or rely on for facts
 ## Workflow
 
 1. Before drafting, build the brief: reader, reader's prior knowledge, what to withhold, expected decision or action, genre conventions, facts that must appear, and length limit.
-   Keep the brief internal unless asked; when audience or format context is missing, state those assumptions separately from the deliverable and proceed, leaving missing source facts as explicit unknowns.
+   Keep the brief internal unless asked.
+   When audience or format context is missing, state those assumptions separately from the deliverable and proceed.
+   Mark missing source facts as explicit unknowns.
    The brief overrides any principle.
 2. Draft or edit following the brief and principles until every required fact is present, every unknown is marked, and the text meets any length limit.
 3. Revise by checking the draft against the brief, the principles below, and the checks in this step; edit only what fails.
@@ -16,7 +18,7 @@ description: Draft or edit prose a human reader must act on or rely on for facts
    State unknowns explicitly rather than guessing, and keep conditions in the same sentence as the claim they limit.
    Cut internal motives and deliberations, supply only the missing context the reader needs to understand or act, and rewrite any phrasing that invites a false inference.
    Write or update any title or subject line last, from the revised text.
-4. When `riff` is available, follow the `riff` skill to lint the draft, and run `--compare` against any source draft, until every finding is resolved or documented as required by the brief.
+4. When `riff` is available, follow the `riff` skill to lint the draft, and run `--compare` against any source draft, until every finding is resolved or documented separately from the deliverable as required by the brief; update any title after final edits.
 
 ## Principles
 

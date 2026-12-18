@@ -2,7 +2,7 @@
 name: write-for-agents
 description: Write or edit agent prompts, pointer-linked reference docs, and task specs an agent executes.
 metadata:
-  upstream: https://github.com/mattpocock/skills/tree/61703f8f71d668e40369940cc95e0d758d02e67b/skills/productivity/writing-for-agents
+  upstream: https://github.com/mattpocock/skills/tree/321658273cb1d20b76026717d027d505790106d4/skills/productivity/writing-for-agents
 ---
 
 # Write for agents
@@ -19,7 +19,7 @@ Wording decides trigger reliability, so sharpen a weak pointer before inlining i
 ## The two loads
 
 - Context load is the token and attention cost paid every turn by always-loaded material.
-- Cognitive load is what the human must remember to invoke. Spend it only when human judgment is needed.
+- Cognitive load is what the human must remember to invoke; rely on it only when human judgment decides the branch.
 
 Material behind a pointer avoids context load for the cost of one pointer line.
 
@@ -34,14 +34,14 @@ Order material by how immediately every run needs it:
 
 Inline what every branch needs, and push branch-specific reference behind a pointer.
 Excess in-file reference buries steps and makes following them unreliable, while over-disclosing hides unconditional rules.
-Co-locate each concept's definition, rules, and caveats under one heading so reading one part brings its neighbors.
+Co-locate each concept's definition, rules, and caveats under one heading so reading one part loads related rules together.
 
 ## Steps and completion criteria
 
 End each step on a checkable, exhaustive completion criterion so the agent cannot stop early when later steps are visible.
 
-- Sharpen the done boundary first.
-  Only if the bound stays fuzzy and you observe rushing, split the sequence across an isolated context boundary such as a handoff or subagent.
+- Sharpen the completion criterion first.
+  Only if the criterion stays fuzzy and you observe rushing, split the sequence across an isolated context boundary such as a handoff or subagent.
   Running steps in the same context window leaves later steps visible and does not isolate attention.
 - Make the criterion exhaustive: prefer "every modified model accounted for" over "produce a change list".
   Bind flat reference sections the same way, such as "every rule checked and every failure resolved".

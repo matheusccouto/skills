@@ -16,7 +16,8 @@ uvx --from riff-lint riff "<file-or-url>"
 ```
 
    When no decision-model key is configured, pass `--no-jev` to run static rules only and report results as partial.
-   On short excerpts, pass `--type <type>` so document-type rules still fire, using a built-in type: `academic_paper`, `article`, `blog_post`, `book_chapter`, `chat_message`, `documentation`, `email`, `essay`, `letter`, `marketing_copy`, `memo`, `notes`, `other`, `poem`, `presentation`, `press_release`, `product_description`, `release_notes`, `report`, `resume`, `review`, `script`, `sms`, or `social_post`.
+   On short excerpts, pass `--type <type>` so document-type rules still fire, such as `email`, `memo`, `documentation`, or `report`.
+   Pass an invalid type name to print all built-in types.
 3. Keep all rules enabled, rewrite each flagged passage as a whole rather than patching findings one by one, and re-run until `riff` exits `0` or every remaining finding is justified below.
 4. When revising from a source file or draft, run claim comparison as a separate command because combining `<file>` with `--compare` skips linting:
 

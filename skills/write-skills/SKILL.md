@@ -32,7 +32,7 @@ Invoke `write-for-agents` for prose, context pointers, and progressive disclosur
 
 1. Confirm the target task fails on the baseline without the skill, or on the prior skill before an edit, and passes with the updated skill.
 2. Run a fresh subagent with no conversation history to audit `SKILL.md` for undefined terms, ambiguities, and no-ops.
-   Have it test trigger prompts against near-miss non-triggers.
+   Have it test trigger prompts against near-miss non-triggers, and resolve every finding and misrouted prompt.
 3. When `riff` is available and a skill contains multi-paragraph prose or user-facing templates, run `riff` and fix or justify each finding; leave human-prose cadence flags such as `CLR005` and `CLR006` unfixed where terse formatting requires them.
 
 ## Maintain
