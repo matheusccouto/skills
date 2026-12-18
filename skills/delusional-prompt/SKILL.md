@@ -6,48 +6,38 @@ description: Explore an aggressive, far-above-baseline target on one axis when t
 # Delusional prompt
 
 Use the aggressive target to direct the search.
-Judge the outcome by verified gain when measurable, and leave the decision of what lands to the user.
+Judge measured runs by verified gain, and leave what lands to the user.
 
 ## Check uncertainty and measurability
 
-Stop and return open questions whenever undecided choices the user has not delegated would change what counts as a good result.
-
-When independent measurement is possible, use one and build the verifier if it is missing.
-When no independent measurement is possible, say so before starting and name what only the user can judge.
-On the unmeasurable path, run the invariants, disposable exploration, and distillation below without inventing proxy metrics.
+Stop and return open questions if undecided choices would change what counts as a good result.
+When independent measurement is possible, use or build the verifier.
+When it is impossible, disclose that first, name what only the user can judge, and run the invariants, exploration, and distillation below without proxy metrics.
 
 ## Lock the measurement
 
-Complete steps 1 and 2 for every run.
-Complete step 3 only when the run is measurable.
+Run steps 1 and 2 for every run; run step 3 only when measurable.
 
-1. Name the target axis and the complaint behind the request.
-   Confirm the verifier measures that complaint on a realistic workload with correctness checks beside the metric.
-2. Name invariants and bounds on other axes: resource, cost, or quality limits, plus untested behavior people may depend on.
-3. Build or select the verifier so any edit to it is detectable.
-   When selecting among attempts can overfit, iterate on a development measurement and reserve a final measurement untouched.
-   Run the baseline on unchanged code, repeating it when noisy.
-   Finish when the axis, invariants, locked verifier, and baseline are recorded.
+1. Name the target axis and complaint; confirm the verifier measures that complaint on a realistic workload with correctness checks.
+2. Name invariants and bounds on other axes (resource, cost, quality, and untested behavior others may depend on).
+3. Lock a tamper-evident verifier, separating development and final checks when selection can overfit.
+   Run the baseline on unchanged code, repeating it if noisy.
+   Finish when axis, invariants, locked verifier, and baseline are recorded.
 
 ## Explore in a disposable copy
 
-4. State the target, what may change, and what stays fixed, covering external contracts and persisted state.
-5. Work inside an isolated copy.
-   Both tuning and full redesigns are in scope.
-   Keep the locked verifier unchanged.
-   Target general mechanisms that transfer to unseen inputs.
-   If a verifier bug appears mid-run, surface it, fix it openly, re-lock it, and re-measure the baseline.
+4. State the target, what may change, and what stays fixed (external contracts and persisted state).
+5. Work in an isolated copy; both tuning and full redesigns are in scope.
+   Keep the verifier unchanged and target general mechanisms for unseen inputs.
+   If a verifier bug surfaces mid-run, report it, fix it openly, re-lock, and re-baseline.
    Finish with the original tree untouched.
-6. Stop when measured gains plateau across distinct designs, or on an unmeasurable run when distinct designs stop producing meaningful qualitative alternatives.
+6. Stop when measured gains plateau across distinct designs, or unmeasured designs stop yielding meaningful qualitative alternatives.
    Record what limits further progress.
 
 ## Distill and report
 
-7. Treat the exploration as evidence, then rebuild the smallest change carrying most of the gain starting from the original.
-   Skip the rebuild only when the exploration is already small enough to review.
-   Use a fresh context when available.
-8. Run the locked verifier and relevant tests on the distilled change when measured.
-   - Measured run: report the target, baseline, verified result, and gap in the same units, plus discarded attempts, covered invariants, and uncovered invariants.
-   - Unmeasured run: report changes attempted, unverified qualitative effects and reasoning, discarded attempts, and what only the user can judge.
-     Describe unmeasured effects qualitatively only, with no numbers.
-   - Both: weigh the gain against added complexity and risk, leave what lands to the user, and say plainly when nothing survives distillation.
+7. Rebuild the smallest change carrying most of the gain from the original (skip if already small enough to review), using a fresh context when available.
+8. Run the locked verifier and tests when measured.
+   - Measured: report target, baseline, verified result, gap (same units), discarded attempts, and covered/uncovered invariants.
+   - Unmeasured: report changes attempted, unverified qualitative effects and reasoning, discarded attempts, and what only the user can judge (qualitative only, no numbers).
+   - Both: weigh gain against complexity and risk, leave landing to the user, and say plainly if nothing survives.
