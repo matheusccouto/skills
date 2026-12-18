@@ -1,64 +1,63 @@
 ---
 name: mutation-testing
-description: Verify as a final check that tests catch wrong behavior, when code and its tests were written together, a bug fix comes with a new regression test, new tests cover old code, passing tests look too easy, or the user asks to mutation-test a change.
+description: Verify whether tests detect faults in changed or existing code, regression fixes, or explicit mutation-testing requests.
 ---
 
 # Mutation testing
 
-The agent running the check coordinates it and does not choose the mutants.
-A fresh subagent with no conversation history chooses and runs them, because whoever wrote the tests tends to pick mistakes the tests already catch.
-Skip this check for documentation, configuration, trivial changes, and code with no tests to verify.
-Keep the scope on the behavior under check unless the user asks for more.
+You coordinate the check while a fresh subagent chooses and runs the mutants.
+Skip documentation, configuration, trivial changes, and untested code.
+Keep the scope on the checked behavior unless the user asks for more.
 
 ## Coordinate
 
-1. List the behavior claims the tests are supposed to cover, taking them from the issue, the specification, or the user's request.
-   Split a claim that holds more than one boundary or outcome, and label any claim you had to assume.
-   Choose the test command that covers this behavior, and remember that a survivor is a survivor relative to that command.
-   Run the command before mutating anything, and run it again when the tests have any history of flaking.
-   Stop and report when the baseline fails or changes between runs.
-2. Make an isolated copy of the current state, including uncommitted and untracked changes.
-   A worktree of the committed head alone loses work in progress, so apply the working diff to it, or copy the working tree.
-   Leave out secrets, version-control history, and caches.
-   Run only tests that stay local, and ask the user first when the tests may reach a real database, send mail, or call a paid service, since each mutant runs them again.
-   Record the implementation diff or file hashes, and confirm the test command passes in the copy.
-3. Dispatch a fresh subagent with no conversation history.
-   Give it only the intended behavior, the behavior claims, the relevant files or diff, the tests, the test command, the path of the isolated copy, and the subagent instructions below.
-   When there is no change under check, as with new tests for old code, the code those tests cover stands in for the diff.
-   Leave out the conversation, the author's reasoning, and any opinion about whether the code or the tests look good.
-4. Strengthen the tests in the original for each surviving mutant, unless the user asked only for a check, in which case report the survivors and stop.
-   Write the smallest test that asserts the intended behavior the mutant broke.
-   A new test that fails on the unmutated code has found a real bug or an ambiguous specification, so surface it instead of weakening the test.
-   Discard an equivalent mutant, one that changes no observable behavior, only with the subagent's reasoning for why it is equivalent.
-5. Re-run the same mutants against a fresh copy that includes the strengthened tests.
-   Repeat steps 4 and 5 until every non-equivalent mutant fails a test, and report any mutant you could not kill, with the reason.
-   Confirm the test command passes in the original with no mutant applied.
-   Compare the implementation against the diff or hashes from step 2.
-   Only the test changes you intended may differ, unless step 4 exposed a bug the user asked you to fix.
-   Report every mutant with its outcome, the wrong behavior each survivor allowed, the tests you added or changed, and any equivalent mutant you discarded.
+1. List every behavior claim from the issue, specification, or request.
+   Split claims with multiple boundaries or outcomes, and label assumed claims.
+   Select the covering test command and run the baseline.
+   Re-run the baseline when tests have any history of flaking.
+   Stop and report if the baseline fails or varies between runs.
+   Finish when every claim is listed and the baseline passes cleanly.
 
-When no subagent is available, say so before doing anything else.
-Run the project's existing mutation tool when it already has one, scoped to the same behavior, and treat its survivors as step 4 does.
-Otherwise mutate the code yourself only when the user accepts a check by the author, and report the check as skipped when nobody is there to accept it.
-Never describe a self-check as an independent one.
+2. Build an isolated copy of the working tree, including uncommitted and untracked changes.
+   Copy the tree directly or apply the working diff onto a worktree of `HEAD`.
+   Exclude secrets, version-control history, and caches.
+   Ask the user before running tests that cause external or stateful side effects.
+   Record the implementation diff or file hashes, and confirm the baseline passes in the copy.
+   Finish when the copy matches the recorded state and passes the baseline.
 
-## Instructions for the subagent
+3. Choose the execution mode:
+   - If the project has a mutation tool, run it scoped to the same behavior and go to step 4.
+   - If a fresh subagent is unavailable, state that first.
+     Run an author check only with user consent, and label it author-run.
+     Otherwise report the check as skipped and stop.
+   - Otherwise dispatch a fresh subagent with no conversation history.
+     Pass only the intended behavior, the behavior claims, the files or diff (or covered code when auditing existing code), the tests, the test command, the isolated copy path, and the subagent instructions below.
+   Finish when every mutant has an outcome and exact diff.
 
-Include these instructions in the assignment.
+4. For each surviving mutant, add the smallest test in the original that asserts the intended behavior.
+   If the user asked for a check only, report all survivors and stop.
+   If a new test fails on unmutated code, surface the bug or ambiguous specification.
+   Discard an equivalent mutant only when the subagent explains why no observable behavior changes.
+   Finish when every survivor is killed by a new test, surfaced as a bug or ambiguity, or discarded with equivalence reasoning.
+
+5. Re-run the same mutants in a fresh copy containing the strengthened tests.
+   Repeat steps 4 and 5 until every non-equivalent mutant fails a test.
+   Report any mutant you could not kill and its reason.
+   Confirm the test command passes in the original and implementation hashes match step 2, allowing only intended test edits or user-requested bug fixes.
+   Report every mutant, its outcome, the wrong behavior each survivor allowed, the added tests, and every discarded equivalent mutant.
+
+## Subagent instructions
+
+Include these instructions in the subagent assignment.
 
 - Read the intended behavior, the implementation, and the tests.
-  Reading the tests is allowed, because gaps in the tests are what you are looking for.
-- Write one mutant for each behavior claim.
-  When the change fixes a bug, reverting the fix is one of the mutants, and when the revert does not apply cleanly, reintroduce the bug in the smallest way that keeps the code working.
-- Make each mutant a plausible mistake in the implementation.
-  Aiming at behavior the tests leave uncovered is the job.
-  Do not special-case a test input, hardcode an expected value, or shape the mutant to slip past one assertion.
-- Apply one mutant at a time in the isolated copy, run the test command with a timeout, and record the exact change and the result.
-  A mutant is killed only when a test assertion fails.
-  Replace a mutant that breaks compilation or test collection, and report a timeout as a timeout.
-  Restore the copy before the next mutant, and verify the restoration instead of assuming it.
-- Never commit or push a mutant, and never edit the original.
-- Report each mutant as killed, surviving, or equivalent.
-  For a survivor, state the wrong behavior that passes the tests.
-  For an equivalent mutant, state why no observable behavior changes.
-  Return the exact change for every mutant, so the coordinator can re-run the same mutants after strengthening the tests.
+- Write one mutant per behavior claim as a plausible mistake in general implementation logic.
+- For a bug fix, include reverting the fix (or the smallest reintroduction that compiles) as one mutant.
+- Apply one mutant at a time in the isolated copy and run the test command with a timeout.
+- Count a mutant as killed only when a test assertion fails.
+- Replace mutants that break compilation or test collection, and report timeouts as timeouts.
+- Restore the copy and verify the restoration before applying the next mutant.
+- Keep commits, pushes, and edits to the original off-limits.
+- Return every mutant's exact change and status (`killed`, `surviving`, or `equivalent`).
+  For each survivor, state the wrong behavior that passes.
+  For each equivalent mutant, state why no observable behavior changes.
