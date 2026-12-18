@@ -1,6 +1,6 @@
 ---
 name: ontology
-description: Model what a system represents, or audit code that works around a wrong data model. Use when designing entities, schemas, tables, keys, grain, or an AGENTS.md glossary, and when special cases, sentinels, dedupe, sync jobs, or null handling suggest the model and reality disagree.
+description: Model what a system represents, or audit whether code and its data model agree. Use when designing a domain model, data schema, or glossary, or when code workarounds suggest the model and domain disagree.
 ---
 
 # Ontology
