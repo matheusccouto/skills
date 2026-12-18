@@ -36,6 +36,7 @@ npx skills add matheusccouto/skills --skill grill-me
 | Skill | Description | Source |
 | --- | --- | --- |
 | [`agents-md`](./skills/agents-md/SKILL.md) | Create, update, or prune minimal AGENTS.md files. Use when authoring, editing, auditing, or compressing AGENTS.md or CLAUDE.md. | Original |
+| [`delusional-prompt`](./skills/delusional-prompt/SKILL.md) | Explore an aggressive, far-above-baseline target on one axis when the user requests a stretch or delusional prompt and success criteria are settled. | Original |
 | [`github-settings`](./skills/github-settings/SKILL.md) | Configure GitHub repository settings, branch rulesets, security, and Dependabot. Use when setting up or hardening a GitHub repo. | Original |
 | [`grill-me`](./skills/grill-me/SKILL.md) | Grill the user relentlessly about a plan, decision, or idea. Use when the user wants to stress-test their thinking, or uses any 'grill' trigger phrases. | [mattpocock/skills](https://github.com/mattpocock/skills/tree/72188b29f453b07d5759c56e303e1542cb1cea92/skills/productivity/grilling) |
 | [`mutation-testing`](./skills/mutation-testing/SKILL.md) | Verify whether tests detect faults in changed or existing code or regression fixes, or when mutation testing is requested. | Original |

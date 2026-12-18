@@ -6,6 +6,7 @@
   "license": "MIT",
   "skills": [
     "./skills/agents-md",
+    "./skills/delusional-prompt",
     "./skills/github-settings",
     "./skills/grill-me",
     "./skills/mutation-testing",
