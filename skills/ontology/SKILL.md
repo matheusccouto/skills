@@ -7,9 +7,8 @@ description: Model what a system represents, or audit code that works around a w
 
 A data model records claims about what can exist in a domain.
 A workaround in code marks a case the domain produced that the model forbids.
-Use the principles below both when designing a model and when auditing existing code.
 
-## Only plausible counterexamples earn structure
+## Add structure only for plausible cases
 
 Test each claim against cases the domain can actually produce.
 Add structure only for plausible cases, because speculative structure slows every future reader.
@@ -25,7 +24,8 @@ Treat dedupe code and patched composite keys as signals that a chosen key does n
 
 A thing persists while a role begins and ends, a state gets replaced, and an event stays fixed in time.
 Separate concepts that change at different rates so you can answer who acted, when a change happened, and what was known at the time.
-Keep history or event records for questions a reader or system will actually ask, and decide before overwriting data that cannot be reconstructed.
+Keep history or event records for questions a reader or system will ask.
+Decide before overwriting data that cannot be reconstructed.
 When one term covers two concepts, split the term before splitting the table.
 
 ## Represent existence and absence directly
@@ -45,7 +45,8 @@ Settle grain before choosing columns or indexes.
 ## Isolate external constraints at the boundary
 
 External APIs, legacy systems, file formats, and laws can force an awkward shape.
-Wrap that shape in an adapter at the edge so it stays out of the core model, and record what condition would remove the adapter.
+Wrap that shape in an adapter at the edge so it stays out of the core model.
+Record what condition would remove the adapter.
 During an audit, classify boundary code as an external constraint and classify deliberate tradeoffs as accepted tradeoffs.
 Mark a boundary finding as unverified when you have not read both sides of the boundary.
 
@@ -55,7 +56,6 @@ Search broadly first, then filter separately.
 Collect special cases, sentinels, dedupe logic, nullable columns, type discriminators with mostly null fields, structured strings parsed at runtime, and comments explaining data quirks.
 Report a finding only when you can cite the workaround by file and line and name the model claim it contradicts.
 Group multiple patches caused by one wrong identity into one finding by root cause, and cite each patch under it.
-Leave taste preferences and textbook patterns out of the findings list.
 Return a clean verdict when the code contains no ontological workarounds.
 
 ## Rank findings by what the fix removes
@@ -77,3 +77,9 @@ Add an entry only when an agent would plausibly confuse the concept or when a re
 Write one or two lines stating what the concept is, how it differs from the closest neighbor, and its grain when grain matters.
 Include a rejected synonym only when someone actually used it.
 Leave counts, enum lists, and constants in the code so the glossary stays accurate.
+
+## Done criteria
+
+Finish a design only when every entity has an explicit identity, grain, and existence check.
+Finish an audit only when every finding cites a workaround by file and line, names the contradicted model claim, and is ranked by what the fix removes.
+Finish a glossary update only when every added entry resolves a real or plausible confusion in one or two lines, states its closest neighbor and grain where relevant, and keeps counts, enums, and constants in the code.
