@@ -5,26 +5,79 @@ description: Audit a whole collection of skills and propose which to keep, narro
 
 # Audit skills
 
-The unit is the collection, not the skill. Overlap, competing triggers, and rot stay invisible one skill at a time.
+Overlap between skills, triggers that compete for the same request, and facts that have gone stale only show up when you read a collection together.
 
-Work with the collections, record, and evidence the caller gives you; where they live and when audits run are the caller's business. Each collection is one unit unless the caller says they share an agent, so a copy of the same skill in two collections isn't overlap. One collection and no record still makes a complete audit, just without memory of what was already decided.
+The caller supplies the collections, any record of earlier audits, and whatever evidence is available.
+Where those things live, and when audits run, is up to the caller.
+Treat each collection separately unless the caller says one agent uses both.
+The same skill appearing in two collections is not overlap by itself.
+One collection with no record still gets a complete audit.
+It only loses the memory of what the owner already decided.
 
 ## Read everything, test little
 
-Read every skill beside its neighbors. Judge the trigger before the body, because a skill that never fires looks exactly like a skill that doesn't help, and the fixes point opposite ways. Test triggering with a fresh agent that sees only descriptions and ordinary requests naming no skill, including near-misses a neighbor also wants; whoever read the bodies already knows the answer. Without a fresh agent, say triggering was judged by reading, not tested. Then check the facts — commands, limits, traps, whether the description still matches the body — by the cheapest safe means: never run a command with side effects just to verify a claim, and mark what you couldn't verify as unverified.
+Read every skill with its neighbors in view.
+Check the trigger before the body.
+A skill that never loads looks like a skill that does not help, and the two problems need opposite fixes.
+Test triggering with a fresh agent that sees only the descriptions and ordinary requests that name no skill.
+Include near-misses, meaning requests a neighboring skill could also claim.
+An agent that already read the bodies knows the answer, so its routing proves nothing.
+If no fresh agent is available, say you judged triggering by reading.
+Then check the facts each skill states: its commands, its limits, the traps it warns about, and whether the description still matches the body.
+Use the cheapest safe way to check each fact.
+Do not run a command with side effects just to verify a claim.
+Mark anything you could not verify as unverified.
 
-Run a deep test only where reading raises a doubt that only behavior can resolve. Write the judging criterion first, then run fresh agents with and without the skill, more than one run per arm, on ordinary requests that don't name it, judged without knowing the arm. The without arm misses the description too, or say plainly that only the body was tested. Anchor tasks on real errors first, ideally the failure that created the skill, replayed with it off; synthetic briefs fill gaps where no history exists, and private content goes to an external judge only when the owner says it may. A skill carrying facts the model can't know proves little under ablation, since the without arm just flails; its test is whether the facts are still true.
+Run a deep test only when reading leaves a doubt that behavior can settle.
+Write the judging criterion before you run anything.
+Run fresh agents with the skill and without it, more than once per arm, on ordinary requests that do not name the skill.
+Judge the results without knowing which arm produced them.
+The arm without the skill should also lack its description.
+When that is not possible, say plainly that you tested only the body.
+Take tasks from real errors first, preferably the failure that led to the skill, replayed with the skill off.
+Write synthetic tasks only where no history exists.
+Send private content to an external judge only when the owner allows it.
+A skill that carries facts the model cannot know proves little in this test, because the arm without it simply lacks the facts.
+For that kind of skill, check whether the facts are still true.
 
-Numbers are evidence inside a finding, never the verdict. A difference inside run-to-run noise is no difference, and a composite hides exactly the trade-off the decision needs. No scores, no ranking, no threshold that cuts anything by itself.
+Numbers support a finding.
+They do not decide the verdict.
+A difference that fits inside run-to-run noise is not a difference, and a composite score hides the trade-off the owner has to decide.
+Do not produce scores, rankings, or a threshold that cuts a skill by itself.
 
 ## Verdicts
 
-Keeping a skill in silence is the default, and an audit pressed to find something will invent findings. Propose the smallest change that fixes what you found: correct a dead fact, narrow a trigger that fires where a neighbor should, merge what can't be told apart. Narrowing comes before cutting, because a skill usually helps somewhere and hurts somewhere else.
+Keeping a skill without comment is the default.
+An audit that has to find something will invent findings.
+Propose the smallest change that fixes the problem you found.
+That change might correct a stale fact, narrow a trigger that fires where a neighbor should, or merge two skills nobody can tell apart.
+Narrow before you cut.
+A skill often helps on one kind of task and hurts on another.
 
-Cutting takes the most evidence. A skill earns a cut when the error it exists to prevent doesn't return without it, when its central premise has died, or when it makes work worse wherever it fires and narrowing would leave nothing. A single dead fact is a correction, not a cut. A merge needs cut-level evidence too, because it deletes a skill. Low frequency never cuts by itself: a skill that fires rarely and prevents an expensive failure is doing its job, and absence of evidence about use isn't evidence of disuse.
+Cutting needs the strongest evidence.
+A skill earns a cut when the error it prevents does not return without it.
+It also earns one when its central premise no longer holds, or when it makes work worse wherever it fires and narrowing would leave no case where it helps.
+One stale fact calls for a correction.
+A merge needs the same evidence as a cut, because a merge deletes a skill.
+Rare use alone never justifies a cut.
+A skill that fires rarely and prevents an expensive failure is doing its job, and having no evidence about use is not evidence that nobody uses it.
 
-When a record exists, a verdict the owner already rejected returns only with new evidence, not with better phrasing. The audit ends at proposals and never edits; editing is a separate step, with the owner's authorization, through whatever skill governs writing skills.
+A verdict the owner already rejected comes back only with new evidence.
+Rewording the old case does not count.
+The audit stops at proposals and edits no skill.
+Editing is a separate step.
+It needs the owner's authorization, and it goes through whatever skill governs writing skills.
 
 ## Output
 
-Report only exceptions ready for a decision: the verdict, the exact proposal (the corrected value with its source, the new trigger boundary, which skill survives a merge), the evidence in a few lines, and what happens if nothing changes. Skills that passed don't appear in the report, and "nothing worth changing" is a normal, short outcome. Hand back a record of the round as well, covering what was read, tested, and flagged, what wasn't tested or verified, and, when an earlier record exists, what was decided before and left alone. Whoever collects the owner's decisions adds them to the record.
+Report only the exceptions the owner can decide now.
+Give each one the verdict, the exact proposal, and the evidence in a few lines.
+Say what happens if the owner leaves it unchanged.
+An exact proposal names the corrected value with its source, the new trigger boundary, or which skill survives a merge.
+Skills that passed do not appear in the report.
+"Nothing worth changing" is a normal outcome, and it takes one line.
+Return a record of the round as well.
+The record covers what you read, tested, and flagged.
+It also lists what you did not test or verify.
+When an earlier record exists, it notes what the owner decided before and you left alone.
+Whoever collects the owner's decisions adds them to the record.
