@@ -9,7 +9,7 @@ description: Create, audit, edit, merge, or retire skills, and decide whether a 
 
 - Skip creating a skill when the base model already solves the task, the task is a one-off, or a linter, hook, or script can enforce the rule.
 - Put repo-wide invariants and short file indexes in `AGENTS.md`.
-  Put on-demand workflows, domain gotchas, output templates, and tool wrappers in skills.
+  Put on-demand workflows, edge cases, output templates, and tool wrappers in skills.
 - Update or merge an existing skill when one already covers the same job, because overlapping skills degrade compliance.
 - Ground every skill in observed failures, user corrections, or real artifacts; never invent one from model priors.
 
@@ -22,7 +22,7 @@ Invoke `write-for-agents` for prose, context pointers, and progressive disclosur
   Omit workflow summaries from `description`, because agents treat them as shortcuts and skip `SKILL.md`.
 - Restrict YAML frontmatter to standard keys: `name`, `description`, `license`, `compatibility`, `metadata`, and `allowed-tools`.
 - Keep only `SKILL.md` and required resource directories such as `scripts/`, `references/`, `assets/`, or `agents/`; omit `README.md`, `CHANGELOG.md`, and unused folders.
-- Keep `## Gotchas` inside `SKILL.md`, because agents will not open `references/` for a trap they do not expect.
+- Keep non-obvious traps and caveats inside `SKILL.md`, because agents will not open `references/` for a failure they do not expect.
 - Keep `references/` one level deep from `SKILL.md`.
 - Add `scripts/` only for deterministic work.
   Write standalone Python scripts with PEP 723 `# /// script` headers for `uv run`, or call published CLIs via `uvx`, pinning package versions when output must stay fixed.
@@ -37,6 +37,6 @@ Invoke `write-for-agents` for prose, context pointers, and progressive disclosur
 
 ## Maintain
 
-- Append observed failures to `## Gotchas`.
+- Add newly observed failure modes to `SKILL.md` as targeted rules.
 - Move repeated mechanical rules into linters, hooks, or scripts, and delete the replaced prose.
 - Retire skills built for model limitations once newer models pass without them.
