@@ -20,6 +20,8 @@ Invoke `write-for-agents` for prose, context pointers, and progressive disclosur
 - Pick a self-descriptive hyphen-case `name` matching the directory, because some clients hide descriptions in the initial catalog.
 - Write a single-line `description` with positive triggering conditions and symptoms only.
   Omit workflow summaries from `description`, because agents treat them as shortcuts and skip `SKILL.md`.
+- Name triggering concepts with broad, pretrained category terms so agents match unlisted cases that share the same job.
+- Frame audit descriptions and criteria neutrally by naming the check or property under review so the verdict stays open.
 - Restrict YAML frontmatter to standard keys: `name`, `description`, `license`, `compatibility`, `metadata`, and `allowed-tools`.
 - Keep only `SKILL.md` and required resource directories such as `scripts/`, `references/`, `assets/`, or `agents/`; omit `README.md`, `CHANGELOG.md`, and unused folders.
 - Keep non-obvious traps and caveats inside `SKILL.md`, because agents will not open `references/` for a failure they do not expect.
@@ -40,7 +42,8 @@ Use this section after writing or editing a skill, and when auditing one skill o
    If no fresh subagent is available, state that you judged triggering by reading.
 2. Read each skill alongside its neighboring skills and record every overlap and competing trigger.
 3. Check every fact each skill states, including commands, limits, traps, and whether the description matches the body.
-   Use the cheapest read-only check available, skip commands with side effects, and leave every claim verified or marked unverified.
+   Use the cheapest read-only check available and skip commands with side effects.
+   Leave every claim verified or marked unverified.
 4. Run a behavioral test when writing a new skill, changing behavior, or resolving a doubt that reading cannot settle.
    Write the judging criterion before running tests.
    Run fresh subagents with and without the skill, multiple times per arm, on ordinary requests that name no skill.
