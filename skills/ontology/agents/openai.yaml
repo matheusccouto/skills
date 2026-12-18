@@ -1,0 +1,3 @@
+interface:
+  display_name: "Ontology"
+  short_description: "Falsify a domain model before code, or audit code for workarounds around wrong concepts"
