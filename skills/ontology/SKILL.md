@@ -1,48 +1,79 @@
 ---
 name: ontology
-description: Model what a system thinks exists, or audit code that works around a wrong concept. Use when designing entities, schemas, tables, keys, grain, or a small AGENTS.md glossary, and when special cases, sentinels, dedupe, sync jobs, or null handling suggest the model and reality disagree.
+description: Model what a system represents, or audit code that works around a wrong data model. Use when designing entities, schemas, tables, keys, grain, or an AGENTS.md glossary, and when special cases, sentinels, dedupe, sync jobs, or null handling suggest the model and reality disagree.
 ---
 
 # Ontology
 
-A model is a set of claims about what can exist, and a workaround is a counterexample reality already found. Creating a model means hunting those counterexamples while they are still cheap; auditing one means reading the counterexamples the code already contains. The principles are the same in both directions.
+A data model records claims about what can exist in a domain.
+A workaround in code marks a case the domain produced that the model forbids.
+Use the principles below both when designing a model and when auditing existing code.
 
-## Only a plausible counterexample earns structure
+## Only plausible counterexamples earn structure
 
-Try to break each claim with cases the domain can actually produce, because structure for a merely conceivable case taxes every future reader, while a missing structure for a plausible one charges a workaround forever. When only the user knows whether a case can happen and the answer decides the structure, that is a question, not an assumption to fill in.
+Test each claim against cases the domain can actually produce.
+Add structure only for plausible cases, because speculative structure slows every future reader.
+Ask the user whenever domain facts decide the structure and only the user knows the answer.
 
-## Identity is what remains when the interesting attributes change
+## Identity persists when attributes change
 
-A date, name, email, or status that can be shared, reused, corrected, or rescheduled is an attribute, however unique it looks today, and keying on it guarantees the day two real things collide or one real thing moves. When data already exists, profile it before declaring a key: uniqueness is something you observe in the duplicates, not something you intend. Dedupe code and patched composite keys usually mark an identity that was assumed instead of found.
+Treat a date, name, email, or status that can be shared, reused, corrected, or rescheduled as an attribute.
+When existing data is available, profile duplicates before choosing a key.
+Treat dedupe code and patched composite keys as signals that a chosen key does not match real identity.
 
-## Things, roles, states, and events age at different rates
+## Separate things, roles, states, and events
 
-A role begins and ends while the thing continues, a state gets replaced, and an event happened at a time and does not unhappen, so fusing any two of them makes some honest question unanswerable: who was it then, when did it become this, what did we know at the time. Keep history or events only for questions someone will really ask, but decide before you overwrite data nobody can reconstruct. When one word covers two of these, split the word before you split the table.
+A thing persists while a role begins and ends, a state gets replaced, and an event stays fixed in time.
+Separate concepts that change at different rates so you can answer who acted, when a change happened, and what was known at the time.
+Keep history or event records for questions a reader or system will actually ask, and decide before overwriting data that cannot be reconstructed.
+When one term covers two concepts, split the term before splitting the table.
 
-## Existence is the strongest claim in a schema
+## Represent existence and absence directly
 
-A required parent claims a thing never stands alone, a unique constraint claims there are never two, and a single row claims nothing ever merges or splits, so test each concept against standing alone, coming in twos, merging with a duplicate, splitting in half, and losing its parent. A fake parent, a sentinel zero, or an epoch date is the schema forcing the code to lie; unknown and unresolved are real states when the domain produces them, and they deserve honest representation rather than a fake value.
+Test each concept against five cases: standing alone, appearing twice, merging with a duplicate, splitting into two records, and losing its parent.
+Represent unknown and unresolved states explicitly when the domain produces them.
+Treat fake parents, sentinel zeros, and epoch dates as signals that the schema rejects a valid domain state.
 
-## One row is one sayable thing
+## One row equals one concept
 
-State the grain in one sentence without "usually," because a table whose grain needs a qualifier mixes concepts, and mixed grain is how counts double, sums lie, and joins fan out. A fact stored in two places, or at two grains, will eventually disagree with itself, and the sync or reconciliation job is the receipt. Grain comes before columns, indexes, and convenience.
+State the grain of each table in one sentence with no qualifiers such as "usually".
+A table with mixed grain causes double counts, wrong sums, and fanned-out joins.
+Store each fact once at one grain.
+Treat a sync or reconciliation job as a signal that the same fact lives in two places or at two grains.
+Settle grain before choosing columns or indexes.
 
-## A boundary you don't control isn't a mistake you made
+## Isolate external constraints at the boundary
 
-An external API, a legacy system, a file format, or a law can impose an ugly shape, and the right response is an adapter at the edge that keeps the quirk from spreading inward, with a note on what would let the adapter go. In an audit, reclassify such code as an external constraint instead of dropping it silently, and treat a deliberate tradeoff the same way, since it isn't an oversight even when its cost is still being paid. If you haven't read the other side of the boundary, the finding is unverified, neither guilty nor innocent.
+External APIs, legacy systems, file formats, and laws can force an awkward shape.
+Wrap that shape in an adapter at the edge so it stays out of the core model, and record what condition would remove the adapter.
+During an audit, classify boundary code as an external constraint and classify deliberate tradeoffs as accepted tradeoffs.
+Mark a boundary finding as unverified when you have not read both sides of the boundary.
 
-## No workaround, no finding
+## Require a workaround for every finding
 
-Search wide and judge separately, because searching conservatively only reports less of what you saw: collect the special cases, sentinels, dedupe, nullable everything, type discriminators with half-null columns, parsed strings that hold structure, and comments apologizing for the data, then filter. A finding cites the workaround code by file and line and names the claim it contradicts, while taste, a missing textbook pattern, or a model you would have drawn differently isn't an ontological problem. Ten patches around one wrong identity are one finding, grouped by root cause, with every patch cited under it. A clean codebase earns a clean verdict, and a short or empty audit is a success, not a quota missed.
+Search broadly first, then filter separately.
+Collect special cases, sentinels, dedupe logic, nullable columns, type discriminators with mostly null fields, structured strings parsed at runtime, and comments explaining data quirks.
+Report a finding only when you can cite the workaround by file and line and name the model claim it contradicts.
+Group multiple patches caused by one wrong identity into one finding by root cause, and cite each patch under it.
+Leave taste preferences and textbook patterns out of the findings list.
+Return a clean verdict when the code contains no ontological workarounds.
 
-## A finding is worth the code its fix deletes
+## Rank findings by what the fix removes
 
-Rank by the workaround that disappears and the data that stops being lost or wrong, weighed against the cost and risk of changing the model, because a fix that deletes nothing and prevents nothing is a preference wearing a finding's clothes. Data already destroyed or wrongly merged outranks ugliness. If you can't say what goes away when the model is fixed, demote the finding until you can.
+Rank each finding by the workaround code it removes and the data loss or corruption it prevents, weighed against the cost and risk of changing the model.
+Put data already lost or wrongly merged ahead of structural awkwardness.
+Demote any finding until you can state which workaround or data failure disappears after the fix.
 
-## The model lives where agents already look
+## Put the glossary in AGENTS.md
 
-Create no files for it: no CONTEXT.md, no separate glossary, no ADRs, no docs directory, since a small glossary section inside the AGENTS.md that already exists is the one place every session actually reads. When a repo has no AGENTS.md, propose the section and stop there rather than inventing scaffolding around it; when a repo already keeps a glossary in its own file, read it and use it in place, without migrating or duplicating it unasked. A hard decision doesn't get a file either. If it needs to survive, it fits in one line inside the glossary entry it shaped, and if it doesn't fit, it probably doesn't need to survive.
+Add the glossary as a short section inside the repository's existing `AGENTS.md` so every session loads it.
+If the repository already keeps a glossary in another file, read and update that file in place.
+If the repository has no `AGENTS.md`, propose the glossary section in your response and stop without adding new files.
+Record a hard design decision as one line inside the glossary entry it governs.
 
-## Every glossary line pays rent in every session
+## Keep every glossary line high-signal
 
-An entry earns its place only when an agent would plausibly confuse the concept, or when a real confusion just got resolved, so add entries as that happens instead of glossing the whole domain up front. One or two lines say what the thing is, plus its boundary against the neighbor it's confused with and its grain when those are where the confusion lives, and a rejected synonym appears only when someone really used it. Implementation and countable facts stay out, because counts, enum lists, and constants copied into prose are exactly what rots, and the code already says them better.
+Add an entry only when an agent would plausibly confuse the concept or when a real confusion was just resolved.
+Write one or two lines stating what the concept is, how it differs from the closest neighbor, and its grain when grain matters.
+Include a rejected synonym only when someone actually used it.
+Leave counts, enum lists, and constants in the code so the glossary stays accurate.
