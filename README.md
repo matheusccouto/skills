@@ -50,7 +50,7 @@ npx skills add matheusccouto/skills --skill grill-me
 | [`unslop`](./skills/unslop/SKILL.md) | Cut AI tells from any writing. | [cursor/plugins](https://github.com/cursor/plugins/tree/2f87c854fe3e2fcda44ca86b46ede35aad3c46b7/pstack/skills/unslop) |
 | [`write-for-agents`](./skills/write-for-agents/SKILL.md) | Write or edit agent prompts, pointer-linked reference docs, and task specs an agent executes. | [mattpocock/skills](https://github.com/mattpocock/skills/tree/321658273cb1d20b76026717d027d505790106d4/skills/productivity/writing-for-agents) |
 | [`write-for-humans`](./skills/write-for-humans/SKILL.md) | Draft or edit prose a human reader must act on or rely on for facts. | Original |
-| [`write-skills`](./skills/write-skills/SKILL.md) | Create, audit, edit, merge, or retire skills, and decide whether a skill should exist. | Original |
+| [`write-skills`](./skills/write-skills/SKILL.md) | Create, audit, edit, merge, or retire skills, or decide whether a skill should exist. Use when skills overlap, misfire, fail to trigger, or bloat context. | Original |
 | [`zen-of-python`](./skills/zen-of-python/SKILL.md) | The Zen of Python (PEP 20) principles. Use when writing, reviewing, or refactoring code. | Original |
 <!-- SKILLS:END -->
 
