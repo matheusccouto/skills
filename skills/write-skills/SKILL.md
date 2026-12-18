@@ -25,25 +25,29 @@ Invoke `write-for-agents` for prose, context pointers, and progressive disclosur
 - Keep non-obvious traps and caveats inside `SKILL.md`, because agents will not open `references/` for a failure they do not expect.
 - Keep `references/` one level deep from `SKILL.md`.
 - Add `scripts/` only for deterministic work.
-  Write standalone Python scripts with PEP 723 `# /// script` headers for `uv run`, or call published CLIs via `uvx`, pinning package versions when output must stay fixed.
+  Write standalone Python scripts with PEP 723 `# /// script` headers for `uv run`, or call published CLIs via `uvx`.
+  Pin package versions when output must stay fixed.
   Make scripts non-interactive with concise stdout.
 
 ## Verify and audit
 
 Use this section after writing or editing a skill, and when auditing one skill or a batch.
 
-1. Read each skill alongside its neighboring skills to spot overlap and competing triggers.
-2. Check triggering before reading the body.
-   Use a fresh subagent that sees only skill descriptions and ordinary requests that name no skill, including near-misses that a neighbor could claim.
-   If no fresh subagent is available, state that triggering was judged by reading.
-3. Check the facts each skill states, including commands, limits, traps, and whether the description matches the body.
-   Use the cheapest read-only check available, skip commands with side effects, and mark unverifiable claims as unverified.
+1. Check triggering before reading the body.
+   Use a fresh subagent that sees only skill descriptions.
+   Send ordinary requests that name no skill, including near-misses that a neighbor could claim.
+   Continue until every target skill and near-miss has a trigger result.
+   If no fresh subagent is available, state that you judged triggering by reading.
+2. Read each skill alongside its neighboring skills and record every overlap and competing trigger.
+3. Check every fact each skill states, including commands, limits, traps, and whether the description matches the body.
+   Use the cheapest read-only check available, skip commands with side effects, and leave every claim verified or marked unverified.
 4. Run a behavioral test when writing a new skill, changing behavior, or resolving a doubt that reading cannot settle.
    Write the judging criterion before running tests.
-   Run fresh subagents with and without the skill, multiple times per arm, on ordinary requests that name no skill, and judge results blind.
+   Run fresh subagents with and without the skill, multiple times per arm, on ordinary requests that name no skill.
+   Judge every run blind against the criterion.
    Remove the skill description from the baseline arm when possible, or disclose that the baseline omitted only the body.
-   Reuse real historical failures when available, and keep private content local unless the owner allows an external judge.
-   For skills that carry facts a model cannot know, check whether those facts remain true.
+   Reuse real historical failures when available.
+   Keep private content local unless the owner allows an external judge.
 5. Run `riff` when available on skills with multi-paragraph prose or user-facing templates, and fix or justify each finding.
    Leave cadence flags such as `CLR005` and `CLR006` unfixed where terse formatting requires them.
 
@@ -59,7 +63,7 @@ Use this section after writing or editing a skill, and when auditing one skill o
 - Stop at proposals and wait for owner approval before editing any skill.
 - Report only exceptions ready for a decision.
   For each exception, give the verdict, the exact proposal, the evidence, and what happens if left unchanged.
-  State clearly what you did not test or verify.
+  State what you did not test or verify.
 
 ## Maintain
 
