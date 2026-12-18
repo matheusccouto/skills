@@ -1,0 +1,3 @@
+interface:
+  display_name: "Riff"
+  short_description: "Lint prose with decision-model writing rules"

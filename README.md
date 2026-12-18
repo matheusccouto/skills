@@ -39,8 +39,13 @@ npx skills add matheusccouto/skills --skill grill-me
 | [`github-settings`](./skills/github-settings/SKILL.md) | Configure GitHub repository settings, branch rulesets, security, and Dependabot. Use when setting up or hardening a GitHub repo. | Original |
 | [`grill-me`](./skills/grill-me/SKILL.md) | Grill the user relentlessly about a plan, decision, or idea. Use when the user wants to stress-test their thinking, or uses any 'grill' trigger phrases. | [mattpocock/skills](https://github.com/mattpocock/skills/tree/72188b29f453b07d5759c56e303e1542cb1cea92/skills/productivity/grilling) |
 | [`no-ai-slop`](./skills/no-ai-slop/SKILL.md) | The No AI Slop Manifesto. Use when writing, reviewing, or refactoring code, docs, plans, or messages with AI. | Original |
+| [`riff`](./skills/riff/SKILL.md) | Lint prose with riff for clarity and AI writing tells. | Original |
 | [`show-me`](./skills/show-me/SKILL.md) | Help the user understand the current topic visually with concise diagrams, code-shape sketches, and focused HTML artifacts. | [humanlayer/skills](https://github.com/humanlayer/skills/tree/bba9d13ab34f0a87f1cc33df4dd196372393ddfc/plugins/show-me/skills/show-me) |
 | [`twitter`](./skills/twitter/SKILL.md) | Read X (Twitter) posts, threads and profiles via Teapawt fetched through Exa, no login or browser. | Original |
+| [`unslop`](./skills/unslop/SKILL.md) | Cut AI tells from any writing. | [cursor/plugins](https://github.com/cursor/plugins/tree/2f87c854fe3e2fcda44ca86b46ede35aad3c46b7/pstack/skills/unslop) |
+| [`write-for-agents`](./skills/write-for-agents/SKILL.md) | Write or edit agent prompts, pointer-linked reference docs, and task specs an agent executes. | [mattpocock/skills](https://github.com/mattpocock/skills/tree/321658273cb1d20b76026717d027d505790106d4/skills/productivity/writing-for-agents) |
+| [`write-for-humans`](./skills/write-for-humans/SKILL.md) | Draft or edit prose a human reader must act on or rely on for facts. | Original |
+| [`write-skills`](./skills/write-skills/SKILL.md) | Create, audit, edit, merge, or retire skills, and decide whether a skill should exist. | Original |
 | [`zen-of-python`](./skills/zen-of-python/SKILL.md) | The Zen of Python (PEP 20) principles. Use when writing, reviewing, or refactoring code. | Original |
 <!-- SKILLS:END -->
 
