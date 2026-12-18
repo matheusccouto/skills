@@ -28,12 +28,38 @@ Invoke `write-for-agents` for prose, context pointers, and progressive disclosur
   Write standalone Python scripts with PEP 723 `# /// script` headers for `uv run`, or call published CLIs via `uvx`, pinning package versions when output must stay fixed.
   Make scripts non-interactive with concise stdout.
 
-## Verify
+## Verify and audit
 
-1. Confirm the target task fails on the baseline without the skill, or on the prior skill before an edit, and passes with the updated skill.
-2. Run a fresh subagent with no conversation history to audit `SKILL.md` for undefined terms, ambiguities, and no-ops.
-   Have it test trigger prompts against near-miss non-triggers, and resolve every finding and misrouted prompt.
-3. When `riff` is available and a skill contains multi-paragraph prose or user-facing templates, run `riff` and fix or justify each finding; leave human-prose cadence flags such as `CLR005` and `CLR006` unfixed where terse formatting requires them.
+Use this section after writing or editing a skill, and when auditing one skill or a batch.
+
+1. Read each skill alongside its neighboring skills to spot overlap and competing triggers.
+2. Check triggering before reading the body.
+   Use a fresh subagent that sees only skill descriptions and ordinary requests that name no skill, including near-misses that a neighbor could claim.
+   If no fresh subagent is available, state that triggering was judged by reading.
+3. Check the facts each skill states, including commands, limits, traps, and whether the description matches the body.
+   Use the cheapest read-only check available, skip commands with side effects, and mark unverifiable claims as unverified.
+4. Run a behavioral test when writing a new skill, changing behavior, or resolving a doubt that reading cannot settle.
+   Write the judging criterion before running tests.
+   Run fresh subagents with and without the skill, multiple times per arm, on ordinary requests that name no skill, and judge results blind.
+   Remove the skill description from the baseline arm when possible, or disclose that the baseline omitted only the body.
+   Reuse real historical failures when available, and keep private content local unless the owner allows an external judge.
+   For skills that carry facts a model cannot know, check whether those facts remain true.
+5. Run `riff` when available on skills with multi-paragraph prose or user-facing templates, and fix or justify each finding.
+   Leave cadence flags such as `CLR005` and `CLR006` unfixed where terse formatting requires them.
+
+## Audit verdicts and reporting
+
+- Keep a skill silently as the default.
+- Propose the smallest change that fixes the verified problem, and narrow a trigger before cutting a skill.
+- Apply cut-level evidence to merges because a merge deletes a skill.
+  Cut only when the prevented error stops returning without the skill, the central premise fails, or the skill harms every case where it fires.
+  Rare use alone never justifies a cut.
+- Use numbers to support a finding, and leave out composite scores, rankings, and automatic cut thresholds.
+- Revisit a verdict the owner already rejected only when new evidence appears.
+- Stop at proposals and wait for owner approval before editing any skill.
+- Report only exceptions ready for a decision.
+  For each exception, give the verdict, the exact proposal, the evidence, and what happens if left unchanged.
+  State clearly what you did not test or verify.
 
 ## Maintain
 
