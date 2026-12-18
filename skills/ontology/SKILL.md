@@ -1,0 +1,12 @@
+---
+name: ontology
+description: Design or audit a domain model, meaning what exists, its identity, and its grain. Use when creating entities, tables, keys, or concepts, when domain words collide or resist naming, when special cases, sentinels, dedup, or reconciliation code suggest the model is wrong, or when the user asks for an ontology audit or a domain glossary.
+---
+
+A workaround is a counterexample reality already found. Creating hunts counterexamples before code; auditing reads them back out of code.
+
+**Creating.** Before the model settles, try to break each concept, key, and grain: identity over time (rename, merge, split, two at once), thing versus role versus state versus event, existence on its own, current state versus history, what one row means, a word quietly doing two jobs. If data exists, profile it first, since keys and grain are claims real data has to bear. A counterexample that lands changes the model rather than earning a flag, sentinel, or special case; settle what code and data can settle, asking the user only when the remaining choice would change the model. If every attack fails, the boring model is correct, so say so and build it.
+
+**Auditing.** Enumerate where code works around an underlying ontological issue, collecting candidates unfiltered and filtering in a separate pass. No cited workaround, no finding: each surviving finding names one root cause, cites its workarounds by file and line, and says what code disappears if the model is fixed, ranked by that disappearance against the cost of changing it. While filtering, reclassify external constraints and deliberate designs rather than dropping them, reading the other side of the boundary or marking the finding unverified. "Nothing serious" is a complete answer, and taste is not ontology.
+
+**Glossary.** The only artifact is a small Glossary section in the existing `AGENTS.md`; create no file for ontology, context, or decisions. With no `AGENTS.md`, propose the section instead of creating the file; if a glossary already lives elsewhere, read it and keep entries there, without migrating or duplicating it unasked. Entries pay rent every session, so admit only a concept an agent would plausibly confuse, after real confusion got resolved. An entry is a canonical term plus one or two lines: what the thing is, its boundary or grain when that's the confusion, a rejected synonym only if one really surfaced, a hard decision in one line if it has to survive. Implementation and countable facts stay out; counts, lists, and constants rot.
