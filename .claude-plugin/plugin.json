@@ -5,7 +5,6 @@
   "repository": "https://github.com/matheusccouto/skills",
   "license": "MIT",
   "skills": [
-    "./skills/agents-md",
     "./skills/delusional-prompt",
     "./skills/first-principles",
     "./skills/github-settings",
@@ -21,6 +20,7 @@
     "./skills/show-me",
     "./skills/twitter",
     "./skills/unslop",
+    "./skills/write-agents-md",
     "./skills/write-for-agents",
     "./skills/write-for-humans",
     "./skills/write-skills",

@@ -35,7 +35,6 @@ npx skills add matheusccouto/skills --skill grill-me
 <!-- SKILLS:START -->
 | Skill | Description | Source |
 | --- | --- | --- |
-| [`agents-md`](./skills/agents-md/SKILL.md) | Create, update, or prune minimal AGENTS.md files. Use when authoring, editing, auditing, or compressing AGENTS.md or CLAUDE.md. | Original |
 | [`delusional-prompt`](./skills/delusional-prompt/SKILL.md) | Explore an aggressive, far-above-baseline target on one axis when the user requests a stretch or delusional prompt and success criteria are settled. | Original |
 | [`first-principles`](./skills/first-principles/SKILL.md) | Rethink from first principles a stuck problem or a costly, hard-to-reverse decision whose accepted approach rests on inherited assumptions, unquestioned conventions, or limits nobody can explain. | [sorrycc/skills](https://github.com/sorrycc/skills/tree/46dcafce7ec7a8a0ba3524a4647b370661a09465/skills/first-principles) |
 | [`github-settings`](./skills/github-settings/SKILL.md) | Configure GitHub repository settings, branch rulesets, security, and Dependabot. Use when setting up or hardening a GitHub repo. | Original |
@@ -51,6 +50,7 @@ npx skills add matheusccouto/skills --skill grill-me
 | [`show-me`](./skills/show-me/SKILL.md) | Help the user understand the current topic visually with concise diagrams, code-shape sketches, and focused HTML artifacts. | [humanlayer/skills](https://github.com/humanlayer/skills/tree/bba9d13ab34f0a87f1cc33df4dd196372393ddfc/plugins/show-me/skills/show-me) |
 | [`twitter`](./skills/twitter/SKILL.md) | Read X (Twitter) posts, threads and profiles via Teapawt fetched through Exa, no login or browser. | Original |
 | [`unslop`](./skills/unslop/SKILL.md) | Cut AI tells from any writing. | [cursor/plugins](https://github.com/cursor/plugins/tree/2f87c854fe3e2fcda44ca86b46ede35aad3c46b7/pstack/skills/unslop) |
+| [`write-agents-md`](./skills/write-agents-md/SKILL.md) | Create, update, or prune minimal AGENTS.md files. Use when authoring, editing, auditing, or compressing AGENTS.md or CLAUDE.md. | Original |
 | [`write-for-agents`](./skills/write-for-agents/SKILL.md) | Write or edit agent prompts, pointer-linked reference docs, and task specs an agent executes. | [mattpocock/skills](https://github.com/mattpocock/skills/tree/321658273cb1d20b76026717d027d505790106d4/skills/productivity/writing-for-agents) |
 | [`write-for-humans`](./skills/write-for-humans/SKILL.md) | Draft or edit prose a human reader must act on or rely on for facts. | Original |
 | [`write-skills`](./skills/write-skills/SKILL.md) | Create, audit, edit, merge, or retire skills, or decide whether a skill should exist. Use when skills overlap, misfire, fail to trigger, or bloat context. | Original |
