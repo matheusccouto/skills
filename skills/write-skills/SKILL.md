@@ -7,71 +7,44 @@ description: Create, audit, edit, merge, or retire skills, or decide whether a s
 
 ## Decide
 
-- Skip a skill when the base model solves the task, the task is a one-off, or a linter, hook, or script enforces the rule.
-- Put repo-wide invariants and short file indexes in `AGENTS.md`.
-  Put on-demand workflows, edge cases, output templates, and tool wrappers in skills.
-- Update or merge an existing skill when one covers the same job.
-- Ground every skill in observed failures, user corrections, or real artifacts.
+- Skip a skill when the base model solves the task, the task is one-off, or a linter, hook, or script enforces the rule.
+- Put repository-wide invariants and short file indexes in `AGENTS.md`; put on-demand workflows, edge cases, output templates, and tool wrappers in skills.
+- Update or merge an existing skill covering the same job, and ground every skill in observed failures, user corrections, or real artifacts.
 
 ## Design
 
-Invoke `write-for-agents` for prose, context pointers, and progressive disclosure.
+Invoke `write-for-agents` for prose, pointers, and progressive disclosure.
 
-- Use a self-descriptive hyphen-case `name` matching the directory.
-- Write a single-line `description` with positive triggering conditions and symptoms only, without workflow summaries.
-- Use broad, pretrained category terms for triggering concepts so agents match unlisted cases.
+- Match a self-descriptive hyphen-case `name` to the directory, restricting YAML frontmatter to `name`, `description`, `license`, `compatibility`, `metadata`, and `allowed-tools`.
+- Write a single-line `description` of positive triggers and symptoms only, without workflow summaries, using broad pretrained category terms so agents match unlisted cases.
 - Frame audit descriptions and criteria neutrally by naming the check or property under review.
-- Restrict YAML frontmatter to `name`, `description`, `license`, `compatibility`, `metadata`, and `allowed-tools`.
-- Keep only `SKILL.md` and required directories such as `scripts/`, `references/`, `assets/`, or `agents/`.
-- Keep non-obvious traps and caveats in `SKILL.md`.
-- Keep `references/` one level deep from `SKILL.md`.
-- Add `scripts/` only for deterministic work.
-  Write standalone Python scripts with PEP 723 `# /// script` headers for `uv run`, or call published CLIs via `uvx`.
-  Pin package versions when output must stay fixed.
-  Make scripts non-interactive with concise stdout.
+- Keep only `SKILL.md` and needed `scripts/`, `references/`, `assets/`, or `agents/` directories, with non-obvious traps and caveats in `SKILL.md` and `references/` one level deep.
+- Add `scripts/` only for deterministic work: non-interactive standalone Python with PEP 723 `# /// script` headers for `uv run` or published CLIs via `uvx`, pinning versions when output must stay fixed and keeping stdout concise.
 
 ## Verify and audit
 
-Run this section after writing or editing a skill, or when auditing one skill or a batch.
+Run after creating, editing, or auditing skills.
 
-1. Check triggering before reading the body.
-   Use a fresh subagent that sees only skill descriptions.
-   Send ordinary requests that name no skill, including near-misses a neighbor could claim.
-   Continue until every target skill and near-miss has a trigger result.
-   If no fresh subagent is available, state that you judged triggering by reading.
-2. Read each skill alongside neighboring skills and record every overlap and competing trigger.
-3. Check every stated fact: commands, limits, traps, and description-to-body match.
-   Use the cheapest read-only check and skip commands with side effects.
-   Leave every claim verified or marked unverified.
-4. Run a behavioral test when writing a new skill, changing behavior, or resolving a doubt reading cannot settle.
-   Write the judging criterion first.
-   Run fresh subagents with and without the skill, at least twice per arm, on ordinary requests that name no skill.
-   Judge every run blind against the criterion.
-   Omit the skill description from the baseline arm when possible, or disclose that the baseline omitted only the body.
-   Reuse real historical failures when available.
-   Keep private content local unless the owner allows an external judge.
+1. Test triggering before reading bodies with a fresh subagent seeing only descriptions, sending ordinary requests that name no skill including neighbor near-misses until every target and near-miss has a result; disclose reading-only judgment if no fresh subagent exists.
+2. Read each skill beside neighbors and record overlaps and competing triggers.
+3. Verify every stated fact, command, limit, trap, and description-to-body match with the cheapest read-only check, skipping commands with side effects, and leave each claim verified or unverified.
+4. Run a behavioral test for new skills, behavioral changes, or doubts reading cannot settle.
+   Write the judging criterion first, run fresh subagents with and without the skill at least twice per arm on ordinary prompts that name no skill, and blind-judge every run against the criterion.
+   Omit the description from the baseline arm when possible or disclose that the baseline omitted only the body; reuse real historical failures when available, and keep private content local unless the owner allows an external judge.
    Finish when every run is blind-judged against the criterion and any baseline disclosure is recorded.
-5. Run `riff` when available on skills with multi-paragraph prose or user-facing templates, and fix or justify each finding.
-   Leave sentence-length or cadence warnings (such as `CLR005` and `CLR006`) unfixed where terse instruction formatting requires them.
+5. Run `riff` when available on skills with multi-paragraph prose or user-facing templates, fixing or justifying each finding and leaving sentence-length or cadence warnings such as `CLR005` or `CLR006` unfixed where terse instruction formatting requires them.
 
 ## Audit verdicts and reporting
 
-- Keep a skill silently by default.
-- Propose the smallest change that fixes the verified problem.
-  Narrow a trigger before cutting a skill.
-- Require the same evidence as a cut before merging two skills.
-  Cut only when the prevented error stops returning without the skill, the central premise fails, or the skill harms every case where it fires.
+- Keep skills silently by default, propose the smallest fix for the verified problem, and narrow triggers before cutting.
+- Require cut-level evidence before merging; cut only when the prevented error stops returning without the skill, the central premise fails, or the skill harms every firing case.
   Rare use alone never justifies a cut.
-- Support findings with raw counts (runs, failures, lines, or tokens).
-  Leave out composite scores, rankings, and automatic cut thresholds.
-- Revisit a rejected verdict only when new evidence appears.
-- During an audit, stop at proposals and wait for owner approval before editing any skill.
-- Report only exceptions ready for a decision.
-  For each exception, give the verdict, the exact proposal, the evidence, and the outcome if left unchanged.
-  State what you did not test or verify.
+- Back findings with raw counts of runs, failures, lines, or tokens without composite scores, rankings, or automatic cut thresholds; revisit rejected verdicts only on new evidence.
+- During an audit, stop at proposals until the owner approves edits.
+- Report only decision-ready exceptions with verdict, exact proposal, evidence, and outcome if unchanged, plus what remained untested or unverified.
 
 ## Maintain
 
-- Add newly observed failure modes to `SKILL.md` as targeted rules.
-- Move repeated mechanical rules into linters, hooks, or scripts, and delete the replaced prose.
-- Retire skills built for model limitations once newer models pass without them.
+Add newly observed failures to `SKILL.md` as targeted rules.
+Move repeated mechanical rules into linters, hooks, or scripts and delete the replaced prose.
+Retire skills built for model limitations once newer models pass without them.
