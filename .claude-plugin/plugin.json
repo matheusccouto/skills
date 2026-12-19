@@ -7,6 +7,7 @@
   "skills": [
     "./skills/agents-md",
     "./skills/delusional-prompt",
+    "./skills/first-principles",
     "./skills/github-settings",
     "./skills/grill-me",
     "./skills/mutation-testing",
