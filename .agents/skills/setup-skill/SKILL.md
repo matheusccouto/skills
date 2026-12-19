@@ -5,25 +5,14 @@ metadata:
   internal: true
 ---
 
-## New skill
+# Setup skill
 
-Create `skills/<name>/SKILL.md`.
+For a new skill, create `skills/<name>/SKILL.md`.
 
-## Imported skill
+For an imported skill:
 
 1. Resolve the latest default-branch commit SHA for the upstream path.
 2. Copy the upstream skill directory recursively into `skills/<name>/`.
-3. In `skills/<name>/SKILL.md`, set `name: <name>` and pin `metadata.upstream`:
-   ```yaml
-   metadata:
-     upstream: https://github.com/<owner>/<repo>/tree/<40-char-sha>/<upstream_path>
-   ```
+3. In `skills/<name>/SKILL.md`, set `name: <name>` and pin `metadata.upstream` to `https://github.com/<owner>/<repo>/tree/<40-char-sha>/<upstream_path>`.
 
-## Finalize
-
-Ensure `skills/<name>/agents/openai.yaml` exists with `interface.display_name` and `interface.short_description`, then run:
-
-```bash
-uv run .agents/skills/setup-skill/scripts/sync_manifests.py
-uv run .agents/skills/setup-skill/scripts/validate.py
-```
+Ensure `skills/<name>/agents/openai.yaml` has `interface.display_name` and `interface.short_description`, then run `uv run .agents/skills/setup-skill/scripts/sync_manifests.py` and `uv run .agents/skills/setup-skill/scripts/validate.py`.
