@@ -25,7 +25,7 @@ Finish a design only when every entity has an explicit identity, grain, and the 
 ## Audit
 
 - Search broadly first, then filter separately, collecting special cases, sentinels, dedupe logic, nullable columns, type discriminators with mostly null fields, runtime-parsed structured strings, and data-quirk comments.
-- Cite every workaround by file and line with the contradicted model claim; group patches from one wrong identity under one root-cause finding citing each patch.
+- Report a finding only when you cite a workaround by file and line and name the contradicted model claim; group patches from one wrong identity under one root-cause finding citing each patch.
 - Classify boundary code as an external constraint and documented tradeoffs as accepted; mark boundary findings unverified until you read both sides.
 - Rank findings by workaround removed and data loss or corruption prevented versus change cost and risk, placing existing data loss or wrong merges ahead of translation code or awkward schema.
 - Return a clean verdict when no ontological workarounds exist.

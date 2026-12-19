@@ -24,6 +24,7 @@ Order material by how immediately every run needs it:
 2. Unconditional reference sits below steps, or alone in reference-only documents, as a flat peer-set.
 3. Branch-specific reference lives in separate files behind pointers and loads only when its branch fires.
 
+Excess in-file reference buries steps and makes following them unreliable; over-disclosing hides unconditional rules.
 Co-locate each concept's definition, rules, and caveats under one heading.
 
 ## Completion criteria and isolation
@@ -40,4 +41,4 @@ Sharpen the criterion first; split across an isolated handoff or subagent only i
 
 - Keep one source of truth per meaning.
 - Leave cheap one-file or one-command lookups such as `--help` or `package.json` to the environment; cache only unwritten conventions, rationale, and gotchas.
-- Delete stale lines and sentences the model obeys by default; settle no-op debates by running the document on a realistic task with and without the line, and replace weak anchor words that fail to beat defaults.
+- Delete stale lines and whole sentences the model obeys by default; settle no-op debates by running the document on a realistic task with and without the line, and replace weak anchor words that fail to beat defaults.

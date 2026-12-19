@@ -17,7 +17,25 @@ Explain the topic visually with minimal prose, no preamble, and the smallest vie
 - Show UI structure as an indented `<Component> (path)` tree with relevant hooks, state, and module boundaries.
 - Show file responsibilities or refactors as a shallow box-drawing file tree with inline `#` comments.
 - Show interactions, control flow, or data flow in Mermaid.
-- Show changes to an existing shape as a headerless `diff` in that same shape, such as a component tree, file layout, call tree or stack, or state and control flow.
+- Show changes to an existing shape as a headerless `diff` in that same shape, such as a component tree, file layout, call tree or stack, or state and control flow:
+
+```diff
+ <SessionPage> (apps/example/src/routes/session.tsx)
+   useSessionEvents()
+   <SessionToolbar>
++    <RunSkillButton> (packages/ui)
+```
+
+```diff
+ src/
+ ├── commands/
++│   └── show-me.ts       # expands the slash command
+ ├── sessions/
+-└── transport.ts
++└── transport/
++    ├── client.ts
++    └── stream.ts
+```
 - Show a full code block when most of it is new, when omitting context hides ownership or order, or when the user needs a copyable target.
 - For visual UI, layouts, state comparisons, or concepts too dense for Mermaid, write one focused responsive HTML diagram, infographic, or short slide deck matching product colors, typography, spacing, and components with real labels and data, then open it via `open path/to/show-me-{description}.html`.
 

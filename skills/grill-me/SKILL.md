@@ -7,7 +7,7 @@ metadata:
 
 # Grill me
 
-Interview the user until you reach shared understanding, modeling decisions as a dependency tree.
+Interview the user relentlessly until you reach shared understanding, modeling decisions as a dependency tree.
 
 Each round, ask the full frontier of open decisions with settled prerequisites, deferring dependent questions.
 Number each question, give a recommendation, word each question so "yes" accepts it, and wait for answers:
@@ -25,5 +25,5 @@ Number each question, give a recommendation, word each question so "yes" accepts
 ```
 
 Update the tree after each round and repeat.
-Look up filesystem or tool facts via a fresh-context subagent; ask the user only for decisions.
+Look up environment facts such as filesystem or tool state via a fresh-context subagent when available; never ask the user for anything you can look up yourself, only decisions.
 Stop when the frontier is empty, every branch is visited, and nothing is assumed; wait for confirmation before acting.

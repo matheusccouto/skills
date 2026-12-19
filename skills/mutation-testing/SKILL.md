@@ -19,12 +19,12 @@ Skip documentation, static config, and formatting-only edits; report untested co
 3. Choose the runner and finish with a status and exact diff for every mutant:
    - If an existing mutation tool is available, run it scoped to checked behavior in the copy and jump to step 4.
    - If no fresh subagent exists, disclose the lack of independence; run via the runner instructions only with consent, labeled `self-run`, or report skipped and stop.
-   - Otherwise pass a fresh subagent only intended behavior, claims, the diff or, for existing code, covered files, tests, test command, copy path, included-file hashes, and runner instructions.
+   - Otherwise pass a fresh subagent only intended behavior, claims, the diff (or covered files for existing code), tests, test command, copy path, included-file hashes, and runner instructions.
 4. For each survivor, add the smallest asserting test in the original, or report survivors and stop if check-only.
    Run new tests on the unmutated original; report any failure as a bug or ambiguous specification.
    Discard an equivalent mutant only with written equivalence reasoning.
-5. If step 4 added tests, re-run the same mutants in a fresh copy, repeating steps 4 and 5 until every non-equivalent mutant is killed or blocked by timeout, bug, or ambiguity.
-   Report unkilled mutants with reasons, survivor behaviors, added tests, and discarded equivalents once the original passes and step 2 hashes match aside from intended test edits or requested fixes.
+5. If step 4 added tests, re-run the same mutants in a fresh copy with the strengthened tests, repeating steps 4 and 5 until every non-equivalent mutant is killed or blocked by timeout, bug, or ambiguity.
+   Report every mutant (including unkilled mutants with reasons, survivor behaviors, added tests, and discarded equivalents) once the original passes and step 2 hashes match aside from intended test edits or user-requested fixes.
 
 ## Mutant-runner instructions
 
