@@ -1,5 +1,5 @@
 ---
-name: agents-md
+name: write-agents-md
 description: Create, update, or prune minimal AGENTS.md files. Use when authoring, editing, auditing, or compressing AGENTS.md or CLAUDE.md.
 ---
 

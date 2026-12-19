@@ -25,4 +25,4 @@ Show one batch with the exact diff and the rejections.
 Destructive or blocking items, including a removed rule, need their own yes, and scheduled jobs and other external systems need specific approval.
 Apply approved items in this round, running a new check against the current tree and the original defect before it blocks anything.
 New tools, access, architecture changes, and new skills become separate work, with a plan here.
-Use `write_skills` and `agents_md`, then offer the changes as their own commit or pull request, separate from the session's diff, acting only when the user asks.
+Use `write_skills` and `write_agents_md`, then offer the changes as their own commit or pull request, separate from the session's diff, acting only when the user asks.
