@@ -1,0 +1,3 @@
+interface:
+  display_name: "Repomix"
+  short_description: "Pack a codebase for exhaustive, cross-cutting questions"
