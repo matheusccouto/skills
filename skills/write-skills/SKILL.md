@@ -30,6 +30,7 @@ Run after creating, editing, or auditing skills.
 3. Verify every stated fact, command, limit, trap, and description-to-body match with the cheapest read-only check, skipping commands with side effects, and leave each claim verified or unverified.
 4. Run a behavioral test for new skills, behavioral changes, or doubts reading cannot settle.
    Write the judging criterion first, run fresh subagents with and without the skill at least twice per arm on ordinary prompts that name no skill, and blind-judge every run against the criterion.
+   If the baseline passes, the task proves nothing; make it fail without the skill.
    Omit the description from the baseline arm when possible or disclose that the baseline omitted only the body; reuse real historical failures when available, and keep private content local unless the owner allows an external judge.
    Finish when every run is blind-judged against the criterion and any baseline disclosure is recorded.
 5. Run `riff` when available on skills with multi-paragraph prose or user-facing templates, fixing or justifying each finding and leaving sentence-length or cadence warnings such as `CLR005` or `CLR006` unfixed where terse instruction formatting requires them.
