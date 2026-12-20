@@ -1,61 +1,68 @@
 ---
 name: repomix
-description: Pack a codebase with Repomix for exhaustive or cross-cutting questions about how code connects, what a change touches, or how an unfamiliar repository works.
+description: Pack a codebase or a subsystem with Repomix when missing a file is the main risk, such as exhaustive audits, what a change touches, or how an unfamiliar repository fits together, and when a pack needs its ignores or size fixed.
 ---
 
 # Repomix
 
-Judge the question shape, with no token cutoff, and state full, scoped, or no pack in one line with the reason.
-Pack whole, when it fits with room to work, for exhaustive answers, unknown vocabulary, spread evidence, or repeated questions on one cached pack.
-Pack scoped when the subsystem is clear but borders are unreliable, similar-but-wrong code abounds, or editing room is tight.
-Skip the pack for a known locus, a precise edit, or a confident grep.
-A truncated pack is worse than honest exploration.
+Repomix packs a repository into one file, so you read the whole system instead of guessing which files to open.
+Use it when missing a file is the main risk, since search only finds the vocabulary you already know.
 
-## Pack
+Pack whole when the answer must be exhaustive or the connections are the point: every place a rule is enforced, what a change touches, whether a pattern holds everywhere, duplicated or dead code, how an unfamiliar system fits together.
+Skip it when you know the file, the bug is localized, an exact search settles it, or the edit is precise.
+Scope it when you know the subsystem but not its borders.
+Judge fit against your actual context window, leaving room to verify and edit, and say which you chose and why in one line.
+An exhaustive question that doesn't fit doesn't become a scoped one for free, so partition the repository into complete packs by subsystem, with root, shared, and config files in a pack of their own so the partitions add up to the whole, or say the answer isn't exhaustive and name what you didn't read.
 
-Repomix needs Node 22 or newer.
-Run `npx repomix@latest --token-count-tree 1000` first, report the size, and inspect the largest files.
-Counts use `o200k_base`, so treat them as estimates for other models.
-Then pack with `npx repomix@latest`, reuse one stable pack, and put the question after it.
-Use `--remote owner/repo` for public repositories and a local checkout for private ones.
-Keep search, reading, and tests on, and confirm load-bearing claims in the real file, because presence differs from attention.
+## Build and read
 
-## Ignore
+1. A `repomix.config.ts` or `.js` in the repository runs code on load, so pass your own `-c` config for one you don't trust, where an empty `{}` is enough to stop the repository's config from loading.
+2. Run `npx repomix --token-count-tree 1000 -i "**/.env*" -o /tmp/<repo>-pack.xml`, lowering the threshold to see small noise.
+   This run already writes a pack, so the secret exclusion belongs in it.
+3. Repack without the noise the tree showed, as in `-i "**/dist/**,**/.env*,fixtures/**"`, always outside the repository.
+   Use `--remote owner/repo` for a public repository you haven't cloned, and clone private ones first.
+4. Read the whole pack, in sequential ranges when one call truncates it.
+   Substituting blind search for that reading recreates the problem the pack exists to solve.
+5. Then search the real files mechanically for the terms, aliases, and implicit forms the reading taught you, because that's what supports "every place."
+   Ignores shape that search too, so point it at ignored directories explicitly when they matter.
+   Confirm load-bearing claims in the real files, and run tests when code changes.
 
-Custom patterns win first, then ignore files, then built-in defaults.
-Defaults exclude `node_modules`, virtual environments, caches, and lockfiles.
-Ignore files are nested `.gitignore`, `.git/info/exclude`, `.ignore`, and `.repomixignore`.
-Config adds `ignore.customPatterns` and `-i, --ignore` adds CLI patterns, which add to config patterns in 1.19.0.
-`--no-gitignore`, `--no-dot-ignore`, and `--no-default-patterns` disable a layer and admit all it held back.
-`--include` never pierces an ignore, ignored paths fail silently, and a small pack usually means an ignore won.
-`--stdin` takes paths from `git ls-files` or `rg -l`, still under ignore rules.
-Defaults miss committed generated code, snapshots, fixtures, golden and data files, notebooks with outputs, minified files, and legacy duplicates.
-Nested build output slips through, because `dist/**` anchors at the root.
-Only a root `.env` is ignored, so `.env.local` and `apps/api/.env` enter with content.
-Add `-i "**/dist/**,**/.env*"` when the repository has those shapes.
-Exclude the misleading before the merely large, since similar-but-wrong code costs more than neutral volume.
-Migrations and fixtures are noise for architecture and the answer for behavior.
-Declare each exclusion and its reason.
-Secretlint drops a whole file on a known credential format.
-Free-text passwords and personal data in fixtures pass it, so it is only a safety net.
+Repack after edits, since a stale pack answers about code that no longer exists.
 
-## Scope and compress
+## Leave files out
 
-Narrow with `--include "src/**,docs/**"` plus `--include-full-directory-structure` to keep the whole tree visible.
-Tier packs with config `output.patterns`, which has no CLI equivalent.
-First match wins in entries like `{"pattern": "src/**", "compress": true}`, a bare pattern is full, and `directoryStructureOnly: true` is tree only.
-Pass external config with `-c` to leave the repository untouched, keeping full content where behavior matters.
-`--compress` gives coarse orientation, not a faithful map.
-On Python it keeps signatures, docstrings, some body lines, and comments, and drops branches and returns.
-Languages without a parser, such as Scala in testing, fall back to full content, so measure the saving.
-Keep full content for behavior, since structure shows where things live and loses what they do.
-`--remove-comments` strips Python docstrings too, so keep comments with domain rules, contracts, or rationale.
+Repomix respects nested `.gitignore`, and its defaults drop `node_modules`, virtual environments, lockfiles, and caches.
+Vendored dependencies still get in, so remove what the token tree actually shows with `-i` globs.
+`--include "src/**,docs/**"` keeps only a subsystem instead, and `--include-full-directory-structure` keeps the map.
 
-## Traps
+Remove misleading code before merely large code, since a legacy copy, vendored fork, or generated code can make you answer from the wrong version.
+Check whether the legacy copy is still imported first, because live legacy code belongs in an exhaustive answer.
+Then come fixtures, snapshots, data files, notebooks with outputs, and minified bundles.
+Bulk is often partly relevant, so leave it out of the pack and read the subset tied to the question separately.
+Nothing is banned by category, and the user should hear what you left out.
 
-Write packs outside the repository, or keep one stable output name.
-A different `-o` name later packs the earlier custom-named pack, while default and repeated names stay excluded.
-Most-changed files sort to the end of the pack.
-A `repomix.config.ts` or `.js` executes code and processors run commands, so a cloned repository carries Makefile-level trust.
-`--remote-trust-config` opts into that trust for remote packs.
-The MCP server greps a packed snapshot for shell-less clients, and an agent with shell gains nothing from it.
+Nested build output gets in, because the default anchors at the root, so `packages/web/dist/` needs `**/dist/**`.
+Only a root `.env` is ignored, so `.env.local` arrives with its content.
+`**/.env*` also drops `.env.example`, which you can read directly when configuration matters.
+An include can't bring back an ignored file, so a surprisingly small pack usually means an ignore won.
+Pack that directory alone, as in `npx repomix src/generated -o /tmp/<repo>-generated.xml`, rather than disabling an ignore layer and admitting everything it held back.
+
+## Compress
+
+`--compress` keeps signatures, types, imports, and docstrings, and drops most bodies.
+Use it for breadth, to orient yourself or find where things live, and check that the size actually dropped.
+It can't answer behavior, because the branches and returns are exactly what it removed.
+Compress to find the core, then read the core in full, scoping by package first when even the compressed pack is too large.
+
+A tiered pack does both at once, worth it when the core is clear and the periphery is large, and risky when the core's border is the thing in doubt:
+
+```json
+{"output": {"patterns": [
+  {"pattern": "src/payments/**/*"},
+  {"pattern": "src/**/*", "compress": true},
+  {"pattern": "**/*", "directoryStructureOnly": true}
+]}}
+```
+
+First match wins, a bare pattern means full content, and `-i` exclusions still apply on top of the tiers.
+Pass it with `-c /tmp/repomix.json`.
