@@ -51,6 +51,7 @@ npx skills add matheusccouto/skills --skill grill-me
 | [`show-me`](./skills/show-me/SKILL.md) | Help the user understand the current topic visually with concise diagrams, code-shape sketches, and focused HTML artifacts. | [humanlayer/skills](https://github.com/humanlayer/skills/tree/bba9d13ab34f0a87f1cc33df4dd196372393ddfc/plugins/show-me/skills/show-me) |
 | [`twitter`](./skills/twitter/SKILL.md) | Read X (Twitter) posts, threads and profiles via Teapawt fetched through Exa, no login or browser. | Original |
 | [`unslop`](./skills/unslop/SKILL.md) | Cut AI tells from any writing. | [cursor/plugins](https://github.com/cursor/plugins/tree/2f87c854fe3e2fcda44ca86b46ede35aad3c46b7/pstack/skills/unslop) |
+| [`unslop-ui`](./skills/unslop-ui/SKILL.md) | Cut AI-generated UI tells when building, redesigning, simplifying, or reviewing a user interface, page, dashboard, form, or component. | Original |
 | [`write-agents-md`](./skills/write-agents-md/SKILL.md) | Create, update, or prune minimal AGENTS.md files. Use when authoring, editing, auditing, or compressing AGENTS.md or CLAUDE.md. | Original |
 | [`write-for-agents`](./skills/write-for-agents/SKILL.md) | Write or edit agent prompts, pointer-linked reference docs, and task specs an agent executes. | [mattpocock/skills](https://github.com/mattpocock/skills/tree/321658273cb1d20b76026717d027d505790106d4/skills/productivity/writing-for-agents) |
 | [`write-for-humans`](./skills/write-for-humans/SKILL.md) | Draft or edit prose a human reader must act on or rely on for facts. | Original |

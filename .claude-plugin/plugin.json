@@ -21,6 +21,7 @@
     "./skills/show-me",
     "./skills/twitter",
     "./skills/unslop",
+    "./skills/unslop-ui",
     "./skills/write-agents-md",
     "./skills/write-for-agents",
     "./skills/write-for-humans",
