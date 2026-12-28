@@ -6,6 +6,7 @@
   "license": "MIT",
   "skills": [
     "./skills/delusional-prompt",
+    "./skills/explain-with-audio",
     "./skills/first-principles",
     "./skills/github-settings",
     "./skills/grill-me",

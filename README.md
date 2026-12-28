@@ -36,6 +36,7 @@ npx skills add matheusccouto/skills --skill grill-me
 | Skill | Description | Source |
 | --- | --- | --- |
 | [`delusional-prompt`](./skills/delusional-prompt/SKILL.md) | Explore an aggressive, far-above-baseline target on one axis when the user requests a stretch or delusional prompt and success criteria are settled. | Original |
+| [`explain-with-audio`](./skills/explain-with-audio/SKILL.md) | Generate an audio explanation of a topic when the user asks for an audio explainer or spoken explanation of a subject. | Original |
 | [`first-principles`](./skills/first-principles/SKILL.md) | Rethink from first principles a stuck problem or a costly, hard-to-reverse decision whose accepted approach rests on inherited assumptions, unquestioned conventions, or limits nobody can explain. | [sorrycc/skills](https://github.com/sorrycc/skills/tree/46dcafce7ec7a8a0ba3524a4647b370661a09465/skills/first-principles) |
 | [`github-settings`](./skills/github-settings/SKILL.md) | Configure GitHub repository settings, branch rulesets, security, and Dependabot. Use when setting up or hardening a GitHub repo. | Original |
 | [`grill-me`](./skills/grill-me/SKILL.md) | Grill the user relentlessly about a plan, decision, or idea. Use when the user wants to stress-test their thinking, or uses any 'grill' trigger phrases. | [mattpocock/skills](https://github.com/mattpocock/skills/tree/72188b29f453b07d5759c56e303e1542cb1cea92/skills/productivity/grilling) |
