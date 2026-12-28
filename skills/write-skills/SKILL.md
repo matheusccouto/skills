@@ -5,10 +5,13 @@ description: Create, audit, edit, merge, or retire skills, or decide whether a s
 
 # Write skills
 
+This skill governs the life of a skill: deciding whether it should exist, designing it, verifying it, auditing it against its neighbors, and retiring it.
+It serves the agent writing or reviewing skills in a collection, where a wrong trigger or a mutilated prune costs every future run.
+
 ## Decide
 
 - Skip a skill when the base model solves the task, the task is one-off, or a linter, hook, or script enforces the rule.
-- Put repository-wide invariants and short file indexes in `AGENTS.md`; put on-demand workflows, edge cases, output templates, and tool wrappers in skills.
+- Put repository-wide invariants and short file indexes in `AGENTS.md`, the always-loaded repo instructions file; put on-demand workflows, edge cases, output templates, and tool wrappers in skills.
 - Update or merge an existing skill covering the same job, and ground every skill in observed failures, user corrections, or real artifacts.
 - Capture intent before drafting: what the skill enables, when it triggers, and what it produces.
   Extract answers from the conversation and artifacts first; ask only for the gaps.
@@ -27,10 +30,11 @@ Draft in natural order: purpose and audience, process overview, decisions in dep
 ## Verify and audit
 
 Run after creating, editing, or auditing skills.
+When no fresh subagent exists, disclose reading-only judgment.
 
-1. Test triggering before reading bodies with a fresh subagent seeing only descriptions, sending ordinary requests that name no skill including neighbor near-misses until every target and near-miss has a result; disclose reading-only judgment if no fresh subagent exists.
+1. Test triggering before reading bodies with a fresh subagent seeing only descriptions, sending ordinary requests that name no skill including neighbor near-misses until every target and near-miss has a result.
 2. Cold-read each new or rewritten skill with a fresh subagent seeing only the body: it states what the skill is for, the sequence of the work, and every term it cannot define from the text.
-   Fix the skill when it cannot; disclose reading-only judgment if no fresh subagent exists.
+   Fix the skill when it cannot.
 3. Read each skill beside neighbors and record overlaps and competing triggers.
 4. Verify every stated fact, command, limit, trap, and description-to-body match with the cheapest read-only check, skipping commands with side effects, and leave each claim verified or unverified.
 5. Run a behavioral test for new skills, behavioral changes, or doubts reading cannot settle.
@@ -38,7 +42,7 @@ Run after creating, editing, or auditing skills.
    If the baseline passes, the task proves nothing; make it fail without the skill.
    Omit the description from the baseline arm when possible or disclose that the baseline omitted only the body; reuse real historical failures when available, and keep private content local unless the owner allows an external judge.
    Finish when every run is blind-judged against the criterion and any baseline disclosure is recorded.
-6. Run `riff` when available on skills with multi-paragraph prose or user-facing templates, fixing or justifying each finding and leaving sentence-length or cadence warnings such as `CLR005` or `CLR006` unfixed where terse instruction formatting requires them.
+6. Run `riff`, the prose linter, when available on skills with multi-paragraph prose or user-facing templates, fixing or justifying each finding and leaving sentence-length or cadence warnings such as `CLR005` or `CLR006` unfixed where terse instruction formatting requires them.
 
 ## Audit verdicts and reporting
 

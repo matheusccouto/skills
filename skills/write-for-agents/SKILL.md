@@ -7,6 +7,9 @@ metadata:
 
 # Write for agents
 
+This skill is for writing text an agent executes: prompts, pointer-linked reference docs, and task specs.
+It covers how to point at context, order material, set specificity, frame rules, and prune without mutilating orientation.
+
 ## Context pointers and load
 
 A context pointer names out-of-context material and when to load it, such as a skill description or `AGENTS.md` line.
@@ -25,10 +28,10 @@ A gotcha is a trap inside a process the reader already understands, never the op
 Below the opening, order material by how immediately every run needs it:
 
 1. Ordered steps come first for sequential workflows.
-2. Unconditional reference sits below steps, or alone in reference-only documents, as a flat peer-set.
+2. Unconditional reference sits below steps, or alone in reference-only documents, as a flat set of peers.
 3. Branch-specific reference lives in separate files behind pointers and loads only when its branch fires.
 
-Excess in-file reference buries steps and makes following them unreliable; over-disclosing hides unconditional rules.
+Excess in-file reference buries steps and makes following them unreliable; disclosing branch detail inline hides unconditional rules.
 Co-locate each concept's definition, rules, and caveats under one heading.
 
 ## Degrees of freedom
@@ -39,7 +42,7 @@ Over-specifying a judgment task overfits it; under-specifying a fragile one invi
 ## Completion criteria and isolation
 
 End each step and flat reference section with a checkable, exhaustive criterion such as "every modified model accounted for" or "every rule checked and every failure resolved", not "produce a change list".
-Sharpen the criterion first; split across an isolated handoff or subagent only if it stays fuzzy and you observe rushing, since same-window steps still expose later steps.
+Sharpen the criterion first; split across an isolated handoff or subagent only if it stays fuzzy and you observe rushing, since steps in the same context window still expose later steps.
 
 ## Anchor words and framing
 
@@ -57,3 +60,4 @@ Sharpen the criterion first; split across an isolated handoff or subagent only i
   Delete repetition and default behavior, not orientation.
 - Delete stale lines and whole sentences the model obeys by default; settle no-op debates by running the document on a realistic task with and without the line, and replace weak anchor words that fail to beat defaults.
 - Judge a prune by those tasks, not only by size or facts kept.
+
