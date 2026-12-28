@@ -10,10 +10,13 @@ description: Create, audit, edit, merge, or retire skills, or decide whether a s
 - Skip a skill when the base model solves the task, the task is one-off, or a linter, hook, or script enforces the rule.
 - Put repository-wide invariants and short file indexes in `AGENTS.md`; put on-demand workflows, edge cases, output templates, and tool wrappers in skills.
 - Update or merge an existing skill covering the same job, and ground every skill in observed failures, user corrections, or real artifacts.
+- Capture intent before drafting: what the skill enables, when it triggers, and what it produces.
+  Extract answers from the conversation and artifacts first; ask only for the gaps.
 
 ## Design
 
 Invoke `write-for-agents` for prose, pointers, and progressive disclosure.
+Draft in natural order: purpose and audience, process overview, decisions in dependency order, procedure, gotchas last.
 
 - Match a self-descriptive hyphen-case `name` to the directory, restricting YAML frontmatter to `name`, `description`, `license`, `compatibility`, `metadata`, and `allowed-tools`.
 - Write a single-line `description` of positive triggers and symptoms only, without workflow summaries, using broad pretrained category terms so agents match unlisted cases.
@@ -26,14 +29,16 @@ Invoke `write-for-agents` for prose, pointers, and progressive disclosure.
 Run after creating, editing, or auditing skills.
 
 1. Test triggering before reading bodies with a fresh subagent seeing only descriptions, sending ordinary requests that name no skill including neighbor near-misses until every target and near-miss has a result; disclose reading-only judgment if no fresh subagent exists.
-2. Read each skill beside neighbors and record overlaps and competing triggers.
-3. Verify every stated fact, command, limit, trap, and description-to-body match with the cheapest read-only check, skipping commands with side effects, and leave each claim verified or unverified.
-4. Run a behavioral test for new skills, behavioral changes, or doubts reading cannot settle.
+2. Cold-read each new or rewritten skill with a fresh subagent seeing only the body: it states what the skill is for, the sequence of the work, and every term it cannot define from the text.
+   Fix the skill when it cannot; disclose reading-only judgment if no fresh subagent exists.
+3. Read each skill beside neighbors and record overlaps and competing triggers.
+4. Verify every stated fact, command, limit, trap, and description-to-body match with the cheapest read-only check, skipping commands with side effects, and leave each claim verified or unverified.
+5. Run a behavioral test for new skills, behavioral changes, or doubts reading cannot settle.
    Write the judging criterion first, run fresh subagents with and without the skill at least twice per arm on ordinary prompts that name no skill, and blind-judge every run against the criterion.
    If the baseline passes, the task proves nothing; make it fail without the skill.
    Omit the description from the baseline arm when possible or disclose that the baseline omitted only the body; reuse real historical failures when available, and keep private content local unless the owner allows an external judge.
    Finish when every run is blind-judged against the criterion and any baseline disclosure is recorded.
-5. Run `riff` when available on skills with multi-paragraph prose or user-facing templates, fixing or justifying each finding and leaving sentence-length or cadence warnings such as `CLR005` or `CLR006` unfixed where terse instruction formatting requires them.
+6. Run `riff` when available on skills with multi-paragraph prose or user-facing templates, fixing or justifying each finding and leaving sentence-length or cadence warnings such as `CLR005` or `CLR006` unfixed where terse instruction formatting requires them.
 
 ## Audit verdicts and reporting
 
@@ -49,3 +54,4 @@ Run after creating, editing, or auditing skills.
 Add newly observed failures to `SKILL.md` as targeted rules.
 Move repeated mechanical rules into linters, hooks, or scripts and delete the replaced prose.
 Retire skills built for model limitations once newer models pass without them.
+

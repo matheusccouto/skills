@@ -18,14 +18,23 @@ Rely on human cognitive load, remembering to invoke something, only when human j
 
 ## Information hierarchy
 
-Order material by how immediately every run needs it:
+Open with orientation: what the document is for, who it serves, and the overall process in one or two sentences, before steps, rules, or gotchas.
+Order sections in the sequence the work happens; a section uses only terms and decisions introduced above it.
+A gotcha is a trap inside a process the reader already understands, never the opening.
 
-1. Ordered steps sit at the top for sequential workflows.
+Below the opening, order material by how immediately every run needs it:
+
+1. Ordered steps come first for sequential workflows.
 2. Unconditional reference sits below steps, or alone in reference-only documents, as a flat peer-set.
 3. Branch-specific reference lives in separate files behind pointers and loads only when its branch fires.
 
 Excess in-file reference buries steps and makes following them unreliable; over-disclosing hides unconditional rules.
 Co-locate each concept's definition, rules, and caveats under one heading.
+
+## Degrees of freedom
+
+Match specificity to fragility: principles and heuristics where many approaches work, exact steps or scripts where the sequence is fragile or consistency is critical.
+Over-specifying a judgment task overfits it; under-specifying a fragile one invites improvisation.
 
 ## Completion criteria and isolation
 
@@ -36,10 +45,15 @@ Sharpen the criterion first; split across an isolated handoff or subagent only i
 
 - Use compact pretrained anchor words such as "idempotent" before coining terms, reusing the same word across prompts, pointers, and the body.
 - State the positive target behavior so forbidden behavior stays out of context; keep a prohibition only as a hard guardrail paired with its positive target.
+- Explain why a rule exists in one clause, so the model generalizes it past the cases named; a bare MUST covers only the case it names.
+- Prefer principles over worked examples: models anchor on an example's surface and overfit it, so boundary cases belong in evals, where they test the principle instead of narrowing it.
 
 ## Pruning
 
 - Keep one source of truth per meaning.
 - Leave cheap one-file or one-command lookups such as `--help` or `package.json` to the environment; cache only unwritten conventions, rationale, and gotchas.
+- Orientation is not padding: purpose, process overview, the why behind a rule, and definitions of coined terms survive pruning.
+  Minimal is not mutilated: stop cutting when a sentence would start without the context it needs.
+  Delete repetition and default behavior, not orientation.
 - Delete stale lines and whole sentences the model obeys by default; settle no-op debates by running the document on a realistic task with and without the line, and replace weak anchor words that fail to beat defaults.
 - Judge a prune by those tasks, not only by size or facts kept.
