@@ -60,4 +60,3 @@ Sharpen the criterion first; split across an isolated handoff or subagent only i
   Delete repetition and default behavior, not orientation.
 - Delete stale lines and whole sentences the model obeys by default; settle no-op debates by running the document on a realistic task with and without the line, and replace weak anchor words that fail to beat defaults.
 - Judge a prune by those tasks, not only by size or facts kept.
-
