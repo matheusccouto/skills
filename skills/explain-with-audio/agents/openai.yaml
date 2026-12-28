@@ -1,0 +1,3 @@
+interface:
+  display_name: "Explain with Audio"
+  short_description: "Audio explanations triaged by topic, built for divided attention"
